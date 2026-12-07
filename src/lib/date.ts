@@ -54,3 +54,16 @@ export function relativeTime(value: string, now = Date.now()): string {
   }
   return RELATIVE.format(Math.round(seconds / size), unit);
 }
+
+/** ISO date `days` after `iso` (negative goes back). */
+export function addDays(iso: string, days: number): string {
+  const d = new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10) + days));
+  return d.toISOString().slice(0, 10);
+}
+
+/** "heute", "morgen", "in 12 Tagen". */
+export function untilLabel(days: number): string {
+  if (days === 0) return 'heute';
+  if (days === 1) return 'morgen';
+  return `in ${days} Tagen`;
+}

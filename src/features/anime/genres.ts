@@ -48,3 +48,29 @@ export function canonicalGenre(name: string): string {
 export function normalizeGenres(genres: readonly string[]): string[] {
   return [...new Set(genres.map(canonicalGenre).filter(Boolean))];
 }
+
+/** AniList genre names (its fixed list) for our canonical German labels. */
+const ANILIST_GENRES: Record<string, string> = {
+  Action: 'Action',
+  Abenteuer: 'Adventure',
+  Komödie: 'Comedy',
+  Drama: 'Drama',
+  Fantasy: 'Fantasy',
+  Horror: 'Horror',
+  'Magical Girl': 'Mahou Shoujo',
+  Mecha: 'Mecha',
+  Musik: 'Music',
+  Mystery: 'Mystery',
+  Psycho: 'Psychological',
+  Romantik: 'Romance',
+  'Sci-Fi': 'Sci-Fi',
+  'Slice of Life': 'Slice of Life',
+  Sport: 'Sports',
+  Übernatürlich: 'Supernatural',
+  Spannung: 'Thriller',
+  Thriller: 'Thriller',
+};
+
+export function toAniListGenre(label: string): string | undefined {
+  return ANILIST_GENRES[canonicalGenre(label)];
+}

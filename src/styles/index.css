@@ -256,3 +256,31 @@
     display: none !important;
   }
 }
+
+/* Date map: Leaflet in the app's look; dark theme dims the street tiles. */
+.dn-map .leaflet-popup-content-wrapper,
+.dn-map .leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-lift);
+}
+.dn-map .leaflet-popup-content {
+  margin: 12px 14px;
+  font: 14px/1.4 var(--font-sans);
+}
+.dn-map .leaflet-popup-content button {
+  color: var(--ink);
+}
+.dn-map .leaflet-control-zoom a {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.dn-map .leaflet-control-attribution {
+  background: color-mix(in oklab, var(--surface) 80%, transparent);
+  color: var(--ink-muted);
+}
+.dark .dn-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.6);
+}

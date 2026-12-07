@@ -28,6 +28,7 @@ import { InterestBadges } from './InterestBadges';
 import { useFindCovers } from './useFindCovers';
 import { ContinueWatching } from './ContinueWatching';
 import { Spotlight } from './Spotlight';
+import { Recommendations } from './Recommendations';
 import { continueWatching } from './progress';
 
 const STATUS_ORDER = { watching: 0, planned: 1, paused: 2, completed: 3, dropped: 4 } as const;
@@ -144,6 +145,8 @@ export default function AnimePage() {
             </CardGrid>
           )}
         </section>
+
+        <Recommendations anime={items} />
       </div>
 
       {selected && (

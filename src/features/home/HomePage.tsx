@@ -4,6 +4,7 @@ import { TodayCard } from './TodayCard';
 import { StatCards } from './StatCards';
 import { WorldOverview } from './WorldOverview';
 import { ActivityFeed } from './ActivityFeed';
+import { UpNext } from '../moments/UpNext';
 import { useNavigate } from 'react-router';
 import { useStore } from '@/hooks/useStore';
 import { PATHS, withDetail } from '@/app/paths';
@@ -17,6 +18,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-col gap-10 sm:gap-12">
       <Hero />
+      <UpNext />
       <TodayCard />
       <ContinueWatching items={watching} onOpen={(a) => navigate(withDetail(PATHS.anime, a.id))} />
       <StatCards />

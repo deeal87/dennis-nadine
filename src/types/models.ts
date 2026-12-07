@@ -102,6 +102,9 @@ export interface DatePlace extends BaseEntity, Ratings {
   priceRange?: number;
   notes?: string;
   photoUrl?: string;
+  /** Coordinates for the date map (from discovery or looked up once). */
+  lat?: number;
+  lon?: number;
 }
 
 // ---------- Collections (Funko & LEGO) ----------
@@ -154,7 +157,12 @@ export interface Memory extends BaseEntity {
   category: MemoryCategory;
   instagramUrl?: string;
   tiktokUrl?: string;
+  /** Cover photo. */
   imageUrl?: string;
+  /** More photos of the same moment (gallery). */
+  images?: string[];
+  /** Free album name ("Rubrik"), e.g. "Japan 2027". */
+  album?: string;
 }
 
 // ---------- Timeline ----------

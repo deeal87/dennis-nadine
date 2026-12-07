@@ -3,12 +3,15 @@ import type { Anime } from '@/types/models';
 import { Button } from '@/components/ui/Button';
 import { SmartImage } from '@/components/ui/SmartImage';
 import { toSafeUrl } from '@/lib/url';
+import { usePhotoUrl } from '../photos/usePhotoUrl';
 
 const imageSrc = (url?: string) => toSafeUrl(url) ?? (url?.startsWith('data:image/') ? url : undefined);
 import { normalizeGenres } from './genres';
 import { EpisodeProgress, episodeLabel } from './ProgressBar';
 import { progressOf } from './progress';
 import { useNextEpisode } from './useNextEpisode';
+import { useAiring } from './useAiring';
+import { airingLabel } from './anilist';
 
 interface SpotlightProps {
   anime: Anime;
@@ -20,8 +23,10 @@ interface SpotlightProps {
 /** Streaming-style feature banner: blurred key art, poster, title and one clear action. Always dark. */
 export function Spotlight({ anime, reason, onOpen }: SpotlightProps) {
   const next = useNextEpisode();
+  const airing = useAiring(anime.status === 'watching' ? [anime] : [])[anime.id];
   const progress = progressOf(anime);
-  const cover = imageSrc(anime.coverUrl);
+  const photo = usePhotoUrl(anime.coverUrl);
+  const cover = photo.status === 'ready' ? photo.url : imageSrc(anime.coverUrl);
   const genres = normalizeGenres(anime.genres).slice(0, 3);
 
   return (
@@ -43,6 +48,7 @@ export function Spotlight({ anime, reason, onOpen }: SpotlightProps) {
           <p className="text-sm text-white/65">
             {[...genres, anime.episodes ? `${anime.episodes} Folgen` : null].filter(Boolean).join(' · ')}
             {progress && <span className="block text-white/85 sm:inline sm:before:content-['_·_']">{episodeLabel(progress)}</span>}
+            {airing && <span className="block font-medium text-[#ff9a52]">Neu: {airingLabel(airing)}</span>}
           </p>
           <div className="mt-1 flex flex-wrap gap-2">
             {anime.status !== 'completed' && (

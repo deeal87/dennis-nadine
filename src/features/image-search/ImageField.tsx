@@ -6,6 +6,7 @@ import { SmartImage } from '@/components/ui/SmartImage';
 import { useToast } from '@/components/ui/Toast';
 import { useSettings } from '@/hooks/useStore';
 import { fileToDataUrl, isDataImage } from '@/lib/image';
+import { addPhoto, canSharePhotos, isPhotoRef } from '@/features/photos/photos';
 import { CandidateGrid } from './CandidateGrid';
 import { ImagePickerDialog } from './ImagePickerDialog';
 import { IMAGE_DOMAIN_INFO, type ImageDomain, type ImageSearchContext } from './search';
@@ -42,7 +43,7 @@ export function ImageField({ label, value, onChange, error, search, fallbackEmoj
   const fileInput = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
-  const isPhoto = isDataImage(value);
+  const isPhoto = isDataImage(value) || isPhotoRef(value);
   const context = search?.context ?? {};
 
   const suggestions = useImageSearch(search?.domain ?? 'anime', search?.query ?? '', context, !!search && autoImageSuggestions && !value);
@@ -56,7 +57,8 @@ export function ImageField({ label, value, onChange, error, search, fallbackEmoj
     if (!file) return;
     setUploading(true);
     try {
-      onChange(await fileToDataUrl(file));
+      // Shared photo storage when signed in, otherwise kept inline on this device.
+      onChange((await canSharePhotos()) ? await addPhoto(file) : await fileToDataUrl(file));
     } catch (e) {
       toast({ tone: 'error', message: e instanceof Error ? e.message : 'Foto konnte nicht geladen werden.' });
     } finally {

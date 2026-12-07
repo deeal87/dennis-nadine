@@ -54,6 +54,8 @@ export function DateRoulette({ open, onClose, places }: DateRouletteProps) {
         description: place.cuisine ? `Küche: ${place.cuisine}` : undefined,
         notes: `Entdeckt mit dem Date-Roulette (OpenStreetMap)${place.website ? ` · ${place.website}` : ''}`,
         photoUrl: place.imageUrl,
+        lat: place.lat,
+        lon: place.lon,
       });
       toast({ message: `„${place.name}“ steht jetzt auf eurer Liste` });
       return true;

@@ -2,6 +2,7 @@ import { pbkdf2Sync } from 'node:crypto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { isValidKey, type Redis } from './_lib.js';
 import { handleGet, handlePut } from './state.js';
+import { handleGetPhoto, handlePutPhoto, MAX_PHOTO_BYTES } from './photo.js';
 
 /** In-memory stand-in for the few Redis commands the API uses. */
 function fakeRedis(): Redis & { store: Map<string, string> } {
@@ -12,6 +13,7 @@ function fakeRedis(): Redis & { store: Map<string, string> } {
       case 'GET':
         return store.get(args[0]!) ?? null;
       case 'SET':
+        if (args[2] === 'NX' && store.has(args[0]!)) return null;
         store.set(args[0]!, args[1]!);
         return 'OK';
       case 'INCR': {
@@ -94,5 +96,20 @@ describe('state API', () => {
   it('validates the request body', async () => {
     expect((await handlePut(req('PUT', { data: 'x' }), redis)).status).toBe(400);
     expect(isValidKey('nope')).toBe(false);
+  });
+
+  it('stores and returns encrypted photos', async () => {
+    const id = 'a'.repeat(32);
+    const photoReq = (method: string, body?: BodyInit, photo = id) =>
+      new Request(`https://example.test/api/photo?id=${photo}`, { method, headers: { 'x-dn-key': TEST_KEY, 'x-forwarded-for': '1.2.3.4' }, body });
+    expect((await handleGetPhoto(photoReq('GET'), redis)).status).toBe(404);
+    expect((await handlePutPhoto(photoReq('PUT', new Uint8Array([1, 2, 3])), redis)).status).toBe(200);
+    const got = await handleGetPhoto(photoReq('GET'), redis);
+    expect([...new Uint8Array(await got.arrayBuffer())]).toEqual([1, 2, 3]);
+    // Ids are written once.
+    await handlePutPhoto(photoReq('PUT', new Uint8Array([9])), redis);
+    expect([...new Uint8Array(await (await handleGetPhoto(photoReq('GET'), redis)).arrayBuffer())]).toEqual([1, 2, 3]);
+    expect((await handlePutPhoto(photoReq('PUT', new Uint8Array(1), 'nope'), redis)).status).toBe(400);
+    expect((await handlePutPhoto(photoReq('PUT', new Uint8Array(MAX_PHOTO_BYTES + 1), 'b'.repeat(32)), redis)).status).toBe(413);
   });
 });

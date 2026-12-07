@@ -108,3 +108,14 @@ export async function searchPlaces(type: DiscoverType, term: string, town: Town,
   const json = await search(placeSearchParams(term, town), signal);
   return json === null ? null : parseNominatimPlaces(json, type, town.name);
 }
+
+// ---------- Locating a saved place (date map) ----------
+
+/** Coordinates for a free-text address, or undefined when nothing matches. */
+export async function geocodeAddress(query: string, signal?: AbortSignal): Promise<{ lat: number; lon: number } | undefined> {
+  const json = await search({ limit: '1', q: query }, signal);
+  const hit = Array.isArray(json) ? (json[0] as Record<string, unknown> | undefined) : undefined;
+  const lat = Number(hit?.lat);
+  const lon = Number(hit?.lon);
+  return hit && Number.isFinite(lat) && Number.isFinite(lon) ? { lat, lon } : undefined;
+}

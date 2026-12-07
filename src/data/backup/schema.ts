@@ -101,6 +101,8 @@ export const SCHEMAS: Record<StoreName, Schema> = {
     priceRange: { type: 'number', min: 1, max: 4, integer: true },
     notes: optionalText,
     photoUrl: optionalImage,
+    lat: { type: 'number', min: -90, max: 90 },
+    lon: { type: 'number', min: -180, max: 180 },
   },
   funkos: {
     ...collectible,
@@ -134,6 +136,8 @@ export const SCHEMAS: Record<StoreName, Schema> = {
     instagramUrl: optionalText,
     tiktokUrl: optionalText,
     imageUrl: optionalImage,
+    images: { type: 'stringArray' },
+    album: { type: 'string', max: 80 },
   },
   timeline: {
     ...base,

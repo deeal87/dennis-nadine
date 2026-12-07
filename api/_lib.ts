@@ -18,6 +18,7 @@ export const KEYS = {
   meta: 'dn:meta',
   previous: 'dn:state:previous',
   failures: (client: string) => `dn:fail:${client}`,
+  photo: (id: string) => `dn:photo:${id}`,
 } as const;
 
 /** Maximum encrypted state size (Vercel functions accept ~4.5 MB bodies). */

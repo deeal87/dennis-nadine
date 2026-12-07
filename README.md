@@ -82,6 +82,15 @@ Details:
 
 **Einmalige Einrichtung in Vercel:** Projekt → **Storage → Create Database → Upstash (Redis)** → mit diesem Projekt verbinden → **Redeploy**. Die Variablen `KV_REST_API_URL`/`KV_REST_API_TOKEN` setzt Vercel dabei selbst. Ohne Datenbank zeigt die App „Nur auf diesem Gerät“ und funktioniert lokal weiter. Die GitHub-Pages-Kopie nutzt automatisch den Server auf wearestrongtogether.xyz.
 
+## Fotos, Alben & Co.
+
+- **Fotos auf allen Geräten:** Eigene Fotos werden verkleinert, im Browser verschlüsselt und im gemeinsamen Speicher abgelegt (`api/photo.ts`). Einträge speichern nur einen Verweis `photo:<id>`; jedes Gerät lädt ein Foto einmal und behält es lokal. Offline aufgenommene Fotos werden später hochgeladen, ältere eingebettete Fotos automatisch umgezogen. Platz im kostenlosen Upstash-Tarif: grob 700–900 Fotos.
+- **Mehrere Fotos auf einmal:** Memories → „Mehrere Fotos“ – ein Eintrag pro Foto oder ein Eintrag mit Galerie, direkt in ein Album. Alben sind frei benennbar und filterbar.
+- **Als Nächstes:** Jahrestag, Tages-Meilensteine (Tag 100, 500, 1000 …), geplante Dates und Bucket-Ziele mit Countdown; dazu „Heute vor x Jahren“.
+- **Kalender:** Monatsansicht aller Termine, jeder kommende Termin als `.ics` für den Handy-Kalender (Jahrestage wiederholen sich jährlich).
+- **Anime:** Termin der nächsten Folge für alles, was ihr gerade schaut, und Vorschläge „Passt zu euch“ nach euren Lieblings-Genres (AniList, ohne Schlüssel).
+- **Date-Karte:** alle Orte auf OpenStreetMap; Orte ohne Koordinaten werden auf Knopfdruck über Nominatim gesucht.
+
 ## Hosting auf Vercel (eigene Domain)
 
 Die Seite läuft über Vercel (eigene Domain). `vercel.json` sorgt dafür, dass Direktlinks wie `/anime` funktionieren, `/api/*` nicht auf die App umgeleitet wird und `index.html` nie veraltet aus dem Cache kommt. Als App installierbar (Manifest + Icons): im Browser „Zum Home-Bildschirm“.

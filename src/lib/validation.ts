@@ -8,7 +8,7 @@ export function urlError(value: string): string | undefined {
 
 /** Image fields accept a web link or an uploaded photo (data URL). */
 export function imageError(value: string): string | undefined {
-  return isDataImage(value) ? undefined : urlError(value);
+  return isDataImage(value) || /^photo:[0-9a-f]{32}$/.test(value) ? undefined : urlError(value);
 }
 
 export function requiredError(value: string, label: string): string | undefined {

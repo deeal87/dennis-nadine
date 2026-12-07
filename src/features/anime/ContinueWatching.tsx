@@ -4,6 +4,8 @@ import { SmartImage } from '@/components/ui/SmartImage';
 import { EpisodeProgress, episodeLabel } from './ProgressBar';
 import { progressOf } from './progress';
 import { useNextEpisode } from './useNextEpisode';
+import { useAiring } from './useAiring';
+import { airingLabel } from './anilist';
 
 interface ContinueWatchingProps {
   items: readonly Anime[];
@@ -14,6 +16,7 @@ interface ContinueWatchingProps {
 /** Horizontal poster rail of everything you're currently watching. */
 export function ContinueWatching({ items, onOpen, title = 'Weiterschauen' }: ContinueWatchingProps) {
   const next = useNextEpisode();
+  const airing = useAiring(items);
   if (items.length === 0) return null;
   return (
     <section aria-label={title} className="flex flex-col gap-3">
@@ -45,6 +48,7 @@ export function ContinueWatching({ items, onOpen, title = 'Weiterschauen' }: Con
               </div>
               <p className="mt-2 truncate text-sm font-semibold">{anime.title}</p>
               <p className="text-xs text-muted">{episodeLabel(progress)}</p>
+              {airing[anime.id] && <p className="text-xs font-medium text-rose">{airingLabel(airing[anime.id]!)}</p>}
             </li>
           );
         })}

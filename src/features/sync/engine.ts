@@ -14,6 +14,8 @@ import { STATE_KEY_SALT } from './keys';
 import { ApiError, fetchState, saveState } from './api';
 import { canonical, changesToApply, emptyPayload, hasOwnData, mergePayloads, type SyncPayload, type SyncStores } from './merge';
 import { getSyncStatus, phaseForError, setSyncStatus } from './status';
+import { uploadPendingPhotos } from '../photos/photos';
+import { migrateInlinePhotos } from '../photos/migrate';
 
 const PUSH_DELAY_MS = 1500;
 const POLL_MS = 45_000;
@@ -53,6 +55,12 @@ export async function applyLocally(local: SyncPayload, merged: SyncPayload): Pro
   await withoutChangeTracking(() => applyGuarded(puts as GuardedPut[], deletes as GuardedDelete[]));
 }
 
+/** Photo housekeeping once the server is reachable (never blocks the sync). */
+function afterSync(): void {
+  if (typeof document === 'undefined') return;
+  void uploadPendingPhotos().then(() => migrateInlinePhotos()).catch(() => undefined);
+}
+
 async function runSync(): Promise<void> {
   const settings = await settingsRepository.get();
   const { apiKey, syncKey } = settings;
@@ -67,6 +75,7 @@ async function runSync(): Promise<void> {
       const response = await fetchState(apiKey, !pending && known !== undefined ? known : undefined);
       if ('unchanged' in response) {
         setSyncStatus({ phase: 'synced', lastSyncedAt: nowIso(), message: undefined });
+        afterSync();
         return;
       }
       const local = await collectLocal();
@@ -92,6 +101,7 @@ async function runSync(): Promise<void> {
       const stillPending = localChanges !== changesAtStart;
       setSyncStatus({ phase: 'synced', pending: stillPending, lastSyncedAt: nowIso(), lastSavedBy: savedBy, message: undefined });
       if (stillPending) schedule(PUSH_DELAY_MS);
+      afterSync();
       return;
     }
     setSyncStatus({ phase: 'error', message: 'Gerade wird auf beiden Geräten viel geändert – gleich nochmal.' });

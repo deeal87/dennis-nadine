@@ -7,9 +7,13 @@ import { detectPlatform } from '@/lib/social';
 import { hasErrors, imageError, optional, requiredError, urlError } from '@/lib/validation';
 import { ImageField } from '../image-search/ImageField';
 import { MEMORY_CATEGORY_META } from './config';
+import { AlbumField } from './AlbumField';
+import { GalleryField } from './GalleryField';
 
 interface MemoryFormProps {
   memory?: Memory;
+  /** Existing album names, offered as suggestions. */
+  albums?: string[];
   onClose: () => void;
   onSave: (draft: Draft<Memory>, id?: string) => Promise<unknown>;
 }
@@ -20,7 +24,7 @@ function platformError(value: string, platform: 'instagram' | 'tiktok', label: s
   return urlError(value) ?? (value.trim() && detectPlatform(value) !== platform ? `Das ist kein ${label}-Link.` : undefined);
 }
 
-export function MemoryForm({ memory, onClose, onSave }: MemoryFormProps) {
+export function MemoryForm({ memory, albums = [], onClose, onSave }: MemoryFormProps) {
   const { draft, set, submitted, markSubmitted } = useDraft(() => ({
     title: memory?.title ?? '',
     date: memory?.date ?? '',
@@ -29,6 +33,8 @@ export function MemoryForm({ memory, onClose, onSave }: MemoryFormProps) {
     instagramUrl: memory?.instagramUrl ?? '',
     tiktokUrl: memory?.tiktokUrl ?? '',
     imageUrl: memory?.imageUrl ?? '',
+    images: memory?.images ?? [],
+    album: memory?.album ?? '',
   }));
 
   const errors = {
@@ -51,6 +57,8 @@ export function MemoryForm({ memory, onClose, onSave }: MemoryFormProps) {
         instagramUrl: optional(draft.instagramUrl),
         tiktokUrl: optional(draft.tiktokUrl),
         imageUrl: optional(draft.imageUrl),
+        images: draft.images.length ? draft.images : undefined,
+        album: optional(draft.album),
       },
       memory?.id,
     );
@@ -63,8 +71,10 @@ export function MemoryForm({ memory, onClose, onSave }: MemoryFormProps) {
         <TextField label="Datum" type="date" value={draft.date} onChange={(v) => set('date', v)} />
         <SelectField label="Kategorie" value={draft.category} options={CATEGORY_OPTIONS} onChange={(v) => set('category', v)} />
       </FormGrid>
+      <AlbumField value={draft.album} albums={albums} onChange={(v) => set('album', v)} />
       <TextAreaField label="Beschreibung" value={draft.description} onChange={(v) => set('description', v)} rows={4} />
-      <ImageField label="Foto" value={draft.imageUrl} onChange={(v) => set('imageUrl', v)} error={show('imageUrl')} fallbackEmoji="📸" />
+      <ImageField label="Titelfoto" value={draft.imageUrl} onChange={(v) => set('imageUrl', v)} error={show('imageUrl')} fallbackEmoji="📸" />
+      <GalleryField value={draft.images} onChange={(v) => set('images', v)} />
       <FormGrid>
         <TextField
           label="Instagram URL"

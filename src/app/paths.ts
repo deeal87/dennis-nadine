@@ -11,6 +11,8 @@ export const PATHS = {
   timeline: '/timeline',
   bucket: '/bucket-list',
   stats: '/unser-jahr',
+  calendar: '/kalender',
+  map: '/karte',
   settings: '/einstellungen',
 } as const;
 

@@ -35,7 +35,13 @@ export interface RemoteState {
 
 const TIMEOUT_MS = 15_000;
 
-async function call(path: string, apiKey: string, init: RequestInit = {}): Promise<Response> {
+interface CallOptions {
+  contentType?: string;
+  /** Statuses returned to the caller instead of being turned into an error. */
+  pass?: number[];
+}
+
+async function call(path: string, apiKey: string, init: RequestInit = {}, { contentType = 'application/json', pass = [409] }: CallOptions = {}): Promise<Response> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
@@ -43,9 +49,9 @@ async function call(path: string, apiKey: string, init: RequestInit = {}): Promi
       ...init,
       cache: 'no-store',
       signal: controller.signal,
-      headers: { 'X-DN-Key': apiKey, ...(init.body ? { 'Content-Type': 'application/json' } : {}) },
+      headers: { 'X-DN-Key': apiKey, ...(init.body ? { 'Content-Type': contentType } : {}) },
     });
-    if (response.ok || response.status === 409) return response;
+    if (response.ok || pass.includes(response.status)) return response;
     const kind: ApiErrorKind =
       response.status === 503 || response.status === 404 ? 'not-configured' : response.status === 401 ? 'unauthorized' : response.status === 429 ? 'too-many' : response.status === 413 ? 'too-large' : 'server';
     throw new ApiError(kind, MESSAGES[kind]);
@@ -75,4 +81,15 @@ export async function saveState(
   const body = (await response.json()) as RemoteState & { version: number };
   if (response.status === 409) return { saved: false, remote: { version: body.version, data: body.data ?? null, meta: body.meta ?? {} } };
   return { saved: true, version: body.version };
+}
+
+/** Encrypted photo bytes, or null when the server doesn't have this photo. */
+export async function getPhoto(apiKey: string, id: string): Promise<Uint8Array<ArrayBuffer> | null> {
+  const response = await call(`/api/photo?id=${id}`, apiKey, {}, { pass: [404] });
+  if (response.status === 404) return null;
+  return new Uint8Array(await response.arrayBuffer());
+}
+
+export async function putPhoto(apiKey: string, id: string, bytes: Uint8Array<ArrayBuffer>): Promise<void> {
+  await call(`/api/photo?id=${id}`, apiKey, { method: 'PUT', body: bytes }, { contentType: 'application/octet-stream' });
 }
