@@ -14,6 +14,7 @@ const LegoPage = lazy(() => import('@/features/lego/LegoPage'));
 const MemoriesPage = lazy(() => import('@/features/memories/MemoriesPage'));
 const TimelinePage = lazy(() => import('@/features/timeline/TimelinePage'));
 const BucketListPage = lazy(() => import('@/features/bucket-list/BucketListPage'));
+const StatsPage = lazy(() => import('@/features/stats/StatsPage'));
 const SettingsPage = lazy(() => import('@/features/settings/SettingsPage'));
 const NotFoundPage = lazy(() => import('./NotFoundPage'));
 
@@ -31,6 +32,7 @@ export function AppRoutes() {
         <Route path={PATHS.memories} element={<MemoriesPage />} />
         <Route path={PATHS.timeline} element={<TimelinePage />} />
         <Route path={PATHS.bucket} element={<BucketListPage />} />
+        <Route path={PATHS.stats} element={<StatsPage />} />
         <Route path={PATHS.settings} element={<SettingsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

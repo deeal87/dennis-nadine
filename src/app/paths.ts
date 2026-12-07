@@ -10,6 +10,7 @@ export const PATHS = {
   memories: '/memories',
   timeline: '/timeline',
   bucket: '/bucket-list',
+  stats: '/unser-jahr',
   settings: '/einstellungen',
 } as const;
 
