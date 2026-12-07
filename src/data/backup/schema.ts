@@ -39,6 +39,7 @@ const base: Schema = {
   id: { type: 'string', required: true, max: 200 },
   createdAt: { type: 'string', required: true, format: 'timestamp' },
   updatedAt: { type: 'string', required: true, format: 'timestamp' },
+  updatedBy: { type: 'string', enum: ['dennis', 'nadine'] },
 };
 
 const collectible: Schema = {
@@ -161,6 +162,13 @@ export const SCHEMAS: Record<StoreName, Schema> = {
     seededAt: { type: 'string', format: 'timestamp' },
     autoImageSuggestions: { type: 'boolean' },
     discoverRegion: { type: 'string', max: 10 },
+  },
+  deletions: {
+    id: { type: 'string', required: true, max: 300 },
+    store: { type: 'string', required: true, max: 40 },
+    entityId: { type: 'string', required: true, max: 200 },
+    deletedAt: { type: 'string', required: true, format: 'timestamp' },
+    deletedBy: { type: 'string', enum: ['dennis', 'nadine'] },
   },
 };
 

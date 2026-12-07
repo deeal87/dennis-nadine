@@ -37,3 +37,20 @@ export function daysBetween(from: string, to: string): number {
 export function nowIso(): string {
   return new Date().toISOString();
 }
+
+const RELATIVE = new Intl.RelativeTimeFormat('de', { numeric: 'auto' });
+
+/** "gerade eben", "vor 5 Minuten", "gestern" … */
+export function relativeTime(value: string, now = Date.now()): string {
+  const seconds = Math.round((new Date(value).getTime() - now) / 1000);
+  if (Math.abs(seconds) < 45) return 'gerade eben';
+  const steps: [Intl.RelativeTimeFormatUnit, number][] = [['minute', 60], ['hour', 3600], ['day', 86_400], ['week', 604_800], ['month', 2_629_800], ['year', 31_557_600]];
+  let unit: Intl.RelativeTimeFormatUnit = 'minute';
+  let size = 60;
+  for (const [candidate, length] of steps) {
+    if (Math.abs(seconds) < length) break;
+    unit = candidate;
+    size = length;
+  }
+  return RELATIVE.format(Math.round(seconds / size), unit);
+}

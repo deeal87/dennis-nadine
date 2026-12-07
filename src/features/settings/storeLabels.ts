@@ -12,4 +12,5 @@ export const STORE_LABELS: Record<StoreName, string> = {
   bucket: '🌠 Bucket List',
   rankings: '🏆 Top 3 & Wishlists',
   settings: '⚙️ Einstellungen',
+  deletions: '🗑️ Gelöschte Einträge',
 };

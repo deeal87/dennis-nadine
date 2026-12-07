@@ -68,25 +68,28 @@ Details:
 - SPA-Routing: Beim Build wird `index.html` nach `404.html` kopiert, damit Deep Links wie `/anime` funktionieren.
 - Lokal einen Pages-Build testen: `BASE_PATH=/dennis-nadine/ npm run build && BASE_PATH=/dennis-nadine/ npm run preview`.
 
-## Passwort & Speichern auf allen Geräten
+## Anmelden & gemeinsam bearbeiten
 
-**Passwort:** Die Seite hat ein festes Passwort – ohne kommt niemand hinein. Im Code steht nur ein PBKDF2-Hash davon (`SITE_PASSWORD_HASH` in `src/features/lock/access.ts`, dort steht auch der Befehl, um es zu ändern). Dasselbe Passwort verschlüsselt euren gespeicherten Stand. „Angemeldet bleiben“ merkt sich den Zugang pro Gerät; *Jetzt sperren* in den Einstellungen meldet ab.
+**Login:** Passwort eingeben und „Dennis“ oder „Nadine“ antippen – fertig. Im Code steht nur ein PBKDF2-Hash des Passworts (`SITE_PASSWORD_HASH` in `src/features/lock/access.ts`, dort steht auch der Befehl, um es zu ändern). Aus dem Passwort leitet das Gerät beim Login zwei Schlüssel ab: einen für den Server-Zugang und einen AES-256-GCM-Schlüssel für eure Daten.
 
-**Speichern (Einstellungen → ☁️):**
-- Jede Änderung setzt einen **roten Punkt** an „Einstellungen“, bis ihr auf *Jetzt speichern* tippt.
-- Der komplette Stand wird mit AES-256-GCM verschlüsselt (Schlüssel aus eurem Passwort, PBKDF2 310 000 Runden) und als `dennis-nadine.sync.json` auf dem Branch `sync-data` dieses Repositories abgelegt. Das Repo ist öffentlich – dort liegt aber nur unlesbarer Datensalat.
-- Jedes Gerät lädt beim Öffnen (und wenn die App wieder in den Vordergrund kommt) automatisch den neuesten Stand. Hat ein Gerät selbst ungespeicherte Änderungen, wird nichts überschrieben – die Einstellungen zeigen dann die Wahl „meinen Stand speichern“ oder „Stand vom anderen Gerät laden“.
-- **Neues Gerät:** Seite öffnen, Passwort eingeben → euer Stand ist da. Ohne Passwort kommt niemand hinein.
-- **Zum Speichern** braucht ein Gerät einmalig einen GitHub-Schlüssel (Fine-grained Token, nur dieses Repository, *Contents: Read and write*). Die App führt Schritt für Schritt dorthin. Geräte, die nur laden, brauchen keinen.
-- Große eigene Fotos machen die Datei groß; Bild-Links sind sparsamer.
+**Automatisch synchron:**
+- Jede Änderung wird ~1,5 s später verschlüsselt hochgeladen; andere Geräte holen sich Neues beim Öffnen, beim Zurückkehren in die App und alle 45 s.
+- Abgeglichen wird **pro Eintrag** (neuere Version gewinnt, Löschungen werden gemerkt). Bearbeitet ihr gleichzeitig verschiedene Dinge, geht nichts verloren.
+- Jeder Eintrag merkt sich, wer ihn zuletzt geändert hat – die Startseite zeigt „Zuletzt bei euch“.
+- Status-Wölkchen oben/links: *Gespeichert*, *Speichert …*, *Offline – wird nachgeholt*. Offline geht alles weiter und wird später nachgeholt.
+- Beim ersten Login übernimmt ein Gerät einmalig den alten Stand aus „GitHub speichern“ (Branch `sync-data`).
+
+**Server:** Vercel-Funktion `api/state.ts` + Upstash Redis (kostenlos). Der Server speichert nur verschlüsselten Datensalat und prüft per Versionsnummer, dass niemand den Stand des anderen überschreibt.
+
+**Einmalige Einrichtung in Vercel:** Projekt → **Storage → Create Database → Upstash (Redis)** → mit diesem Projekt verbinden → **Redeploy**. Die Variablen `KV_REST_API_URL`/`KV_REST_API_TOKEN` setzt Vercel dabei selbst. Ohne Datenbank zeigt die App „Nur auf diesem Gerät“ und funktioniert lokal weiter. Die GitHub-Pages-Kopie nutzt automatisch den Server auf wearestrongtogether.xyz.
 
 ## Hosting auf Vercel (eigene Domain)
 
-Die Seite läuft zusätzlich über Vercel (z. B. mit eigener Domain). `vercel.json` sorgt dafür, dass Direktlinks wie `/anime` funktionieren, `index.html` nie veraltet aus dem Cache kommt und Speichervorgänge (Branch `sync-data`) keine Vercel-Builds auslösen. Das Speicher-Repository ist im Code festgelegt (`src/features/sync/github.ts`), gilt also für jede Domain.
+Die Seite läuft über Vercel (eigene Domain). `vercel.json` sorgt dafür, dass Direktlinks wie `/anime` funktionieren, `/api/*` nicht auf die App umgeleitet wird und `index.html` nie veraltet aus dem Cache kommt. Als App installierbar (Manifest + Icons): im Browser „Zum Home-Bildschirm“.
 
 ## Datenhaltung
 
-Alle Daten liegen **ausschließlich im Browser** in IndexedDB (Datenbank `dennis-nadine`), niemals auf einem Server.
+Alle Daten liegen im Browser in IndexedDB (Datenbank `dennis-nadine`); auf dem Server liegt nur die verschlüsselte gemeinsame Kopie.
 
 ```
 UI (features/*)  →  Hooks (useStore, useEntityActions, useRankingActions)

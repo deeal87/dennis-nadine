@@ -10,8 +10,7 @@ import { Button } from '@/components/ui/Button';
 import { ThemeSwitcher } from '@/components/layout/ThemeSwitcher';
 import { BackupSection } from './BackupSection';
 import { STORE_LABELS } from './storeLabels';
-import { PasswordSection } from './PasswordSection';
-import { SyncSection } from './SyncSection';
+import { AccountSection } from './AccountSection';
 
 function useStorageStatus() {
   const [persisted, setPersisted] = useState<boolean | null>(null);
@@ -44,9 +43,9 @@ export default function SettingsPage() {
 
   return (
     <>
-      <PageHeader emoji="⚙️" title="Einstellungen" subtitle="Aussehen, Backups und alles rund um eure Daten." />
+      <PageHeader emoji="⚙️" title="Einstellungen" subtitle="Konto, Aussehen, Backups und alles rund um eure Daten." />
       <div className="grid gap-6 lg:grid-cols-2">
-        <SyncSection />
+        <AccountSection />
 
         <section className="card flex flex-col gap-3 p-5 sm:p-6" aria-labelledby="theme-title">
           <h2 id="theme-title" className="text-xl font-semibold">
@@ -61,8 +60,8 @@ export default function SettingsPage() {
             <ShieldCheck className="size-5 text-mint" aria-hidden /> Datenschutz
           </h2>
           <p className="text-sm text-muted">
-            Keine Accounts, kein Tracking, keine Analytics. Alles liegt in eurem Browser (IndexedDB) – auch hochgeladene Fotos. „Speichern“
-            legt euren Stand nur verschlüsselt auf GitHub ab; ohne euer Passwort ist er unlesbar. Für
+            Kein Tracking, keine Analytics. Alles liegt in eurem Browser (IndexedDB) – auch hochgeladene Fotos. Der gemeinsame Stand wird
+            vor dem Hochladen verschlüsselt; der Server sieht ohne euer Passwort nur Zeichensalat. Für
             Bildvorschläge und „Neu entdecken“ werden nur Suchbegriffe (Titel, Ort, Bundesland) an öffentliche Dienste wie MyAnimeList,
             Wikipedia oder OpenStreetMap geschickt. Karten und Videos laden erst, wenn ihr sie öffnet.
           </p>
@@ -95,8 +94,6 @@ export default function SettingsPage() {
             onChange={(value) => void settingsRepository.update({ autoImageSuggestions: value })}
           />
         </section>
-
-        <PasswordSection />
 
         <div className="lg:col-span-2">
           <BackupSection />

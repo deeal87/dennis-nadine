@@ -5,6 +5,7 @@
 import type {
   Anime,
   BucketItem,
+  Deletion,
   DatePlace,
   Funko,
   LegoSet,
@@ -18,7 +19,7 @@ import type {
 import { notifyChange } from './events';
 
 export const DB_NAME = 'dennis-nadine';
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 
 export interface StoreMap {
   anime: Anime;
@@ -32,6 +33,7 @@ export interface StoreMap {
   bucket: BucketItem;
   rankings: Ranking;
   settings: Settings;
+  deletions: Deletion;
 }
 
 export type StoreName = keyof StoreMap;
@@ -48,7 +50,12 @@ export const STORE_NAMES = [
   'bucket',
   'rankings',
   'settings',
+  'deletions',
 ] as const satisfies readonly StoreName[];
+
+/** Everything that is shared between devices (settings and the deletion log are handled separately). */
+export const SYNCED_STORES = ['anime', 'recipes', 'dates', 'funkos', 'lego', 'series', 'memories', 'timeline', 'bucket', 'rankings'] as const satisfies readonly StoreName[];
+export type SyncedStore = (typeof SYNCED_STORES)[number];
 
 export class DatabaseError extends Error {
   constructor(message: string, options?: { cause?: unknown }) {
@@ -167,6 +174,43 @@ export async function replaceAllStores(data: Partial<DatabaseSnapshot>): Promise
   }
   await transactionDone(tx);
   for (const name of STORE_NAMES) notifyChange(name);
+}
+
+export interface GuardedPut {
+  store: StoreName;
+  value: StoreMap[StoreName];
+  /** updatedAt the record had when the change was computed (undefined = did not exist). */
+  expected: string | undefined;
+}
+
+export interface GuardedDelete {
+  store: StoreName;
+  id: string;
+  expected: string | undefined;
+}
+
+/**
+ * Applies sync results in one transaction – but only to records that have not
+ * changed locally in the meantime, so an edit made during a sync is never lost.
+ */
+export async function applyGuarded(puts: readonly GuardedPut[], deletes: readonly GuardedDelete[]): Promise<void> {
+  if (puts.length === 0 && deletes.length === 0) return;
+  const stores = [...new Set([...puts.map((p) => p.store), ...deletes.map((d) => d.store)])];
+  const db = await openDatabase();
+  const tx = db.transaction(stores, 'readwrite');
+  const done = transactionDone(tx);
+  const current = async (store: StoreName, id: string) =>
+    (await promisify(tx.objectStore(store).get(id))) as { updatedAt?: string } | undefined;
+  for (const put of puts) {
+    const existing = await current(put.store, (put.value as { id: string }).id);
+    if (existing?.updatedAt === put.expected) tx.objectStore(put.store).put(put.value);
+  }
+  for (const del of deletes) {
+    const existing = await current(del.store, del.id);
+    if (existing?.updatedAt === del.expected) tx.objectStore(del.store).delete(del.id);
+  }
+  await done;
+  for (const store of stores) notifyChange(store);
 }
 
 /** Test helper: closes the connection so a fresh database can be opened. */

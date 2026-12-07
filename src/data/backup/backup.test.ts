@@ -100,13 +100,13 @@ describe('export / import / reset with IndexedDB', () => {
   });
 
   it('never exports or overwrites device-only settings', async () => {
-    await settingsRepository.update({ githubToken: 'github_pat_x', syncSalt: 'b'.repeat(32), theme: 'dark' });
+    await settingsRepository.update({ apiKey: 'a'.repeat(64), userName: 'dennis', syncVersion: 4, theme: 'dark' });
     const backup = await exportBackup();
-    expect(backup.data.settings[0]).not.toHaveProperty('githubToken');
-    expect(backup.data.settings[0]).not.toHaveProperty('syncSalt');
-    const foreign = { id: 'settings', theme: 'light', githubToken: 'evil', syncSalt: 'd'.repeat(32) };
+    expect(backup.data.settings[0]).not.toHaveProperty('apiKey');
+    expect(backup.data.settings[0]).not.toHaveProperty('userName');
+    const foreign = { id: 'settings', theme: 'light', apiKey: 'evil', userName: 'nadine', syncVersion: 99 };
     await importBackup(analyzeBackup(file({ settings: [foreign] })));
-    expect(await settingsRepository.get()).toMatchObject({ theme: 'light', githubToken: 'github_pat_x', syncSalt: 'b'.repeat(32) });
+    expect(await settingsRepository.get()).toMatchObject({ theme: 'light', apiKey: 'a'.repeat(64), userName: 'dennis', syncVersion: 4 });
   });
 
   it('refuses to import an invalid analysis', async () => {

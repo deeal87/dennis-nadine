@@ -5,7 +5,11 @@ import { HeartShape } from '@/components/animations/Decor';
 import { Button } from '@/components/ui/Button';
 import { inputClass } from '@/components/ui/form';
 import { cn } from '@/lib/cn';
+import { COUPLE } from '@/data/seed/initialData';
+import type { Person } from '@/types/models';
 import { unlock } from './access';
+
+const PEOPLE: Person[] = ['dennis', 'nadine'];
 
 /** Each wrong attempt adds a little waiting time. */
 const PENALTY_MS = 800;
@@ -13,11 +17,14 @@ const PENALTY_MS = 800;
 interface LockScreenProps {
   /** Optional extra line, e.g. why the password is asked again. */
   notice?: string;
-  /** Called with the verified password. */
-  onUnlock: (password: string) => Promise<void>;
+  /** Preselected person (e.g. from an earlier login on this device). */
+  defaultPerson?: Person;
+  /** Called with the verified password and the chosen person. */
+  onUnlock: (password: string, person: Person) => Promise<void>;
 }
 
-export function LockScreen({ notice, onUnlock }: LockScreenProps) {
+export function LockScreen({ notice, defaultPerson, onUnlock }: LockScreenProps) {
+  const [person, setPerson] = useState<Person | undefined>(defaultPerson);
   const [password, setPassword] = useState('');
   const [visible, setVisible] = useState(false);
   const [remember, setRemember] = useState(true);
@@ -28,11 +35,16 @@ export function LockScreen({ notice, onUnlock }: LockScreenProps) {
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    if (busy || !password.trim()) return;
+    if (busy || !password.trim() || !person) return;
     setBusy(true);
     const [ok] = await Promise.all([unlock(password, remember), new Promise((r) => setTimeout(r, failures * PENALTY_MS))]);
     if (ok) {
-      await onUnlock(password);
+      try {
+        await onUnlock(password, person);
+      } catch {
+        setBusy(false);
+        setError('Anmelden hat nicht geklappt – bitte nochmal versuchen.');
+      }
       return;
     }
     setBusy(false);
@@ -57,7 +69,24 @@ export function LockScreen({ notice, onUnlock }: LockScreenProps) {
         <h1 id="lock-title" className="mt-1 font-display text-3xl font-semibold">
           Dennis ❤️ Nadine
         </h1>
-        <p className="text-muted">{notice ?? 'Nur für Baby & Babe – bitte Passwort eingeben.'}</p>
+        <p className="text-muted">{notice ?? 'Nur für Baby & Babe – wer bist du?'}</p>
+
+        <fieldset className="grid grid-cols-2 gap-2">
+          <legend className="sr-only">Wer bist du?</legend>
+          {PEOPLE.map((key) => (
+            <label
+              key={key}
+              className={cn(
+                'flex min-h-16 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 px-2 py-2 font-bold transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-violet',
+                person === key ? 'border-rose bg-rose-soft text-rose' : 'border-line bg-surface-2 text-muted hover:border-violet/40',
+              )}
+            >
+              <input type="radio" name="person" value={key} checked={person === key} onChange={() => setPerson(key)} className="sr-only" />
+              <span className="text-lg">{COUPLE[key].name}</span>
+              <span className="text-xs">{COUPLE[key].nickname}</span>
+            </label>
+          ))}
+        </fieldset>
 
         <div className="relative">
           <label htmlFor="lock-password" className="sr-only">
@@ -89,7 +118,7 @@ export function LockScreen({ notice, onUnlock }: LockScreenProps) {
           Auf diesem Gerät angemeldet bleiben
         </label>
 
-        <Button type="submit" size="lg" className="w-full" disabled={busy || !password.trim()}>
+        <Button type="submit" size="lg" className="w-full" disabled={busy || !password.trim() || !person}>
           {busy ? <LoaderCircle className="size-5 animate-spin" aria-hidden /> : 'Eintreten ✨'}
         </Button>
 

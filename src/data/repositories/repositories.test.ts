@@ -3,6 +3,8 @@ import { freshDatabase } from '@/test/db';
 import { animeRepository, bucketRepository, rankingRepository, settingsRepository, timelineRepository } from '.';
 import { ensureSeeded } from '../seed/seed';
 import { subscribeToStore } from '../events';
+import { getAll } from '../database';
+import { setCurrentUser } from '../currentUser';
 
 describe('entity repository', () => {
   beforeEach(freshDatabase);
@@ -22,13 +24,25 @@ describe('entity repository', () => {
     await expect(bucketRepository.update('missing', { done: true })).rejects.toThrow();
   });
 
-  it('removes and restores (undo)', async () => {
+  it('removes with a tombstone and restores (undo)', async () => {
     const item = await animeRepository.create({ title: 'Bubble', genres: [], status: 'planned' });
     const removed = await animeRepository.remove(item.id);
     expect(removed).toEqual(item);
     expect(await animeRepository.list()).toEqual([]);
+    expect(await getAll('deletions')).toMatchObject([{ id: `anime:${item.id}`, store: 'anime', entityId: item.id }]);
     await animeRepository.restore(item);
-    expect(await animeRepository.list()).toEqual([item]);
+    const [restored] = await animeRepository.list();
+    // A fresh timestamp makes the undo win over the deletion on other devices.
+    expect(restored).toMatchObject({ id: item.id, title: 'Bubble' });
+    expect(restored!.updatedAt >= item.updatedAt).toBe(true);
+    expect(await getAll('deletions')).toEqual([]);
+  });
+
+  it('stamps who changed an entry', async () => {
+    setCurrentUser('nadine');
+    const item = await animeRepository.create({ title: 'Haikyu', genres: [], status: 'planned' });
+    expect(item.updatedBy).toBe('nadine');
+    setCurrentUser(undefined);
   });
 
   it('creates many in one go', async () => {

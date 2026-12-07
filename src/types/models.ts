@@ -9,6 +9,18 @@ export interface BaseEntity {
   id: string;
   createdAt: string;
   updatedAt: string;
+  /** Who made the last change (set automatically from the login). */
+  updatedBy?: Person;
+}
+
+/** Remembers a deletion so it also disappears on the other devices. */
+export interface Deletion {
+  /** `${store}:${entityId}` */
+  id: string;
+  store: string;
+  entityId: string;
+  deletedAt: string;
+  deletedBy?: Person;
 }
 
 /** Ratings from 0 (not rated) to 5. */
@@ -200,11 +212,11 @@ export interface Settings {
   autoImageSuggestions?: boolean;
   /** Last used Bundesland for "Neu entdecken" (ISO 3166-2, e.g. DE-NW). */
   discoverRegion?: string;
-  /** Sync (device-only, never exported): AES key from the shared password, its salt, last synced version. */
+  /** Who is using this device (chosen at login). */
+  userName?: Person;
+  /** Device-only, never exported: key for the shared-state API, AES key for its content, last synced version. */
+  apiKey?: string;
   syncKey?: CryptoKey;
-  syncSalt?: string;
   syncVersion?: number;
-  syncSavedAt?: string;
-  /** GitHub token for saving – only on devices that save. */
-  githubToken?: string;
+  syncedAt?: string;
 }

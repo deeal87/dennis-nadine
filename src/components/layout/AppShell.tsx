@@ -6,7 +6,6 @@ import { ErrorBoundary } from './ErrorBoundary';
 import { BottomNav, MobileTopBar } from './MobileNav';
 import { PageSkeleton } from './PageSkeleton';
 import { Sidebar } from './Sidebar';
-import { UnsavedPill } from '@/features/sync/UnsavedPill';
 import { useUpdateCheck } from '@/hooks/useUpdateCheck';
 
 export function AppShell() {
@@ -52,7 +51,6 @@ export function AppShell() {
           </ErrorBoundary>
         </main>
       </div>
-      <UnsavedPill />
       <BottomNav />
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
