@@ -27,9 +27,25 @@ function spaFallback(): Plugin {
   };
 }
 
-export default defineConfig({
+/**
+ * Lists every built file in asset-manifest.json so the service worker can
+ * keep all pages (including lazily loaded ones) available offline.
+ */
+function assetManifest(): Plugin {
+  return {
+    name: 'asset-manifest',
+    apply: 'build',
+    generateBundle(_, bundle) {
+      const files = Object.keys(bundle).filter((name) => name.startsWith('assets/')).sort();
+      this.emitFile({ type: 'asset', fileName: 'asset-manifest.json', source: JSON.stringify({ files }) });
+    },
+  };
+}
+
+export default defineConfig(({ command }) => ({
   base,
-  plugins: [react(), tailwindcss(), spaFallback()],
+  define: { __BUILD_ID__: JSON.stringify(command === 'build' ? Date.now().toString(36) : 'dev') },
+  plugins: [react(), tailwindcss(), spaFallback(), assetManifest()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
@@ -49,4 +65,4 @@ export default defineConfig({
     include: ['src/**/*.test.ts', 'api/**/*.test.ts'],
     setupFiles: ['src/test/setup.ts'],
   },
-});
+}));
