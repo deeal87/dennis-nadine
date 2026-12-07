@@ -80,7 +80,7 @@ export function RankingBoard<T extends { id: string }>({
         getId={(item) => item.id}
         getLabel={getLabel}
         onReorder={onReorder}
-        className={cn('grid gap-3', podium ? 'sm:grid-cols-3' : 'grid-cols-1')}
+        className={cn('grid grid-cols-1 gap-3', podium && 'sm:grid-cols-3')}
         renderItem={(item, index, handle, dragging) => (
           <div
             className={cn(

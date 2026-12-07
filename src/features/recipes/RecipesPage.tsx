@@ -35,6 +35,7 @@ export default function RecipesPage() {
     <>
       <PageHeader
         emoji="🍜"
+        kicker="レシピ"
         title="Unsere Rezepte"
         subtitle="Alles, was wir zusammen kochen wollen – vom TikTok-Fund bis zum Familienrezept."
         actions={

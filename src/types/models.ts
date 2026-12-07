@@ -40,6 +40,8 @@ export interface Anime extends BaseEntity, Ratings {
   genres: string[];
   status: AnimeStatus;
   episodes?: number;
+  /** Episodes already watched ("Weiterschauen" progress). */
+  episodesWatched?: number;
   watchedAt?: string;
   notes?: string;
   /** Who brought this anime in as an interest. */

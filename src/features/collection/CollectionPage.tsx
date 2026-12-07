@@ -98,6 +98,7 @@ export function CollectionPage<T extends CollectibleItem>({ config }: { config: 
     <>
       <PageHeader
         emoji={config.emoji}
+        kicker="コレクション"
         title={config.title}
         subtitle={config.subtitle}
         actions={

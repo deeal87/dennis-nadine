@@ -2,11 +2,13 @@ import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'soft' | 'ghost' | 'danger';
+export type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'soft' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary: 'bg-primary text-on-primary hover:opacity-85',
+  /** Streaming-style call to action: orange with dark text. */
+  accent: 'bg-accent text-on-accent hover:brightness-105',
   secondary: 'bg-surface text-ink border border-line hover:border-ink/25 hover:bg-surface-2',
   soft: 'bg-surface-2 text-ink hover:bg-line',
   ghost: 'text-muted hover:text-ink hover:bg-surface-2',

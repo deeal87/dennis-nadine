@@ -220,7 +220,7 @@ export function SortableList<T>({ items, getId, getLabel, onReorder, renderItem,
                 transform: dragging ? `translate(${offset.x}px, ${offset.y}px) scale(1.03)` : undefined,
                 zIndex: dragging ? 20 : undefined,
               }}
-              className={cn('list-none', dragging && 'cursor-grabbing drop-shadow-2xl')}
+              className={cn('min-w-0 list-none', dragging && 'cursor-grabbing drop-shadow-2xl')}
             >
               {renderItem(item, position, handleProps(id, position, getLabel(item)), dragging)}
             </li>

@@ -35,6 +35,7 @@ export default function TimelinePage() {
     <>
       <PageHeader
         emoji="💞"
+        kicker="物語"
         title="Unsere Timeline"
         subtitle="Unsere Geschichte – Kapitel für Kapitel."
         actions={

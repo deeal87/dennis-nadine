@@ -51,6 +51,7 @@ export default function MemoriesPage() {
     <>
       <PageHeader
         emoji="📸"
+        kicker="思い出"
         title="Unsere Erinnerungen"
         subtitle="Fotos, Reels und kleine Momente, die wir nie vergessen wollen."
         actions={

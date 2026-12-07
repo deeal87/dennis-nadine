@@ -26,6 +26,9 @@ import { AnimeCard } from './AnimeCard';
 import { AnimeForm } from './AnimeForm';
 import { InterestBadges } from './InterestBadges';
 import { useFindCovers } from './useFindCovers';
+import { ContinueWatching } from './ContinueWatching';
+import { Spotlight } from './Spotlight';
+import { continueWatching } from './progress';
 
 const STATUS_ORDER = { watching: 0, planned: 1, paused: 2, completed: 3, dropped: 4 } as const;
 
@@ -58,6 +61,9 @@ export default function AnimePage() {
     [items, filter],
   );
   const selected = items.find((a) => a.id === detail.id);
+  const watching = useMemo(() => continueWatching(items), [items]);
+  // Feature banner: next up from the Top 3, otherwise what you're watching right now.
+  const featured = ranked[0] ? { anime: ranked[0], reason: 'Platz 1 eurer Top 3' } : watching[0] ? { anime: watching[0], reason: 'Gerade am Schauen' } : null;
 
   const remove = async (anime: Anime) => {
     if (await actions.remove(anime, anime.title)) detail.close();
@@ -67,6 +73,7 @@ export default function AnimePage() {
     <>
       <PageHeader
         emoji="🎬"
+        kicker="アニメ"
         title="Unsere Anime-Welt"
         subtitle="Was wir schauen, geschaut haben und unbedingt noch schauen wollen."
         actions={
@@ -83,7 +90,9 @@ export default function AnimePage() {
         }
       />
 
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-10">
+        {featured && <Spotlight anime={featured.anime} reason={featured.reason} onOpen={() => detail.open(featured.anime.id)} />}
+        <ContinueWatching items={watching} onOpen={(a) => detail.open(a.id)} />
         <RankingBoard
           title="Unsere Top 3 – Was schauen wir als Nächstes?"
           subtitle="Ziehen zum Sortieren · Platz 1 wird als Nächstes geschaut"
@@ -99,7 +108,7 @@ export default function AnimePage() {
           candidates={candidates}
           onAdd={(id) => top3.add(id)}
           onOpen={(a) => detail.open(a.id)}
-          emptyText="Unsere nächsten Abenteuer warten noch..."
+          emptyText="Noch leer. Wählt aus, was ihr als Nächstes schauen wollt."
         />
 
         <section aria-label="Alle Anime" className="flex flex-col gap-4">

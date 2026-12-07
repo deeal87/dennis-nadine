@@ -14,6 +14,8 @@ interface MediaCardProps {
   badges?: ReactNode;
   /** Top-right overlay on the image (e.g. favourite toggle). */
   corner?: ReactNode;
+  /** Bottom edge of the image (e.g. a progress line). */
+  overlay?: ReactNode;
   children?: ReactNode;
   footer?: ReactNode;
   muted?: boolean;
@@ -24,7 +26,7 @@ interface MediaCardProps {
  * Base card for all collections. The title is a stretched button that opens
  * the detail view; nested controls sit above it (relative z-10).
  */
-export function MediaCard({ title, onOpen, image, fallbackEmoji, aspect, badges, corner, children, footer, muted, className }: MediaCardProps) {
+export function MediaCard({ title, onOpen, image, fallbackEmoji, aspect, badges, corner, overlay, children, footer, muted, className }: MediaCardProps) {
   return (
     <article
       className={cn(
@@ -37,6 +39,7 @@ export function MediaCard({ title, onOpen, image, fallbackEmoji, aspect, badges,
         <SmartImage src={image} alt={title} aspect={aspect} fallbackEmoji={fallbackEmoji} className="transition duration-500 ease-out group-hover:scale-[1.02]" />
         {badges && <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">{badges}</div>}
         {corner && <div className="absolute right-2 top-2 z-10">{corner}</div>}
+        {overlay && <div className="absolute inset-x-0 bottom-0">{overlay}</div>}
       </div>
       <div className="flex flex-1 flex-col gap-1.5 px-0.5">
         <h3 className="text-[15px] font-semibold leading-snug">

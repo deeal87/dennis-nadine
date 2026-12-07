@@ -57,6 +57,7 @@ export default function BucketListPage() {
     <>
       <PageHeader
         emoji="🌠"
+        kicker="夢"
         title="Dinge, die wir zusammen erleben wollen"
         subtitle="Unsere Bucket List – groß, klein, verrückt und wunderschön."
         actions={

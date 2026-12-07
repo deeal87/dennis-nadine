@@ -8,7 +8,8 @@
  * ------------------------------------------------------------------ */
 :root {
   color-scheme: light;
-  /* Journal: white paper, near-black ink, one raspberry accent. */
+  /* Journal: white paper, near-black ink, one anime-orange accent.
+     --rose is the accent for text/icons (AA on white), --accent-fill for large orange surfaces with dark text. */
   --bg: #ffffff;
   --bg-accent: #faf9f8;
   --surface: #ffffff;
@@ -20,8 +21,10 @@
 
   --primary: #1b1a1c;
   --on-primary: #ffffff;
-  --rose: #d81b5c;
-  --rose-soft: #fdecf2;
+  --rose: #c2410c;
+  --rose-soft: #fff1e8;
+  --accent-fill: #fb7a24;
+  --on-accent: #111111;
   --violet: #5b50d6;
   --violet-soft: #efeefc;
   --peach: #b8590f;
@@ -33,7 +36,7 @@
   --danger-soft: #fdebee;
 
   --shadow-color: 330 10% 20%;
-  --ring: #d81b5c;
+  --ring: #c2410c;
 
   /* Charts – validated with the dataviz palette checks (CVD + contrast). */
   --chart-1: #257de0;
@@ -56,8 +59,10 @@
 
   --primary: #f3f2f1;
   --on-primary: #111113;
-  --rose: #ff5c8d;
-  --rose-soft: rgb(255 92 141 / 0.13);
+  --rose: #ff8a3d;
+  --rose-soft: rgb(255 138 61 / 0.13);
+  --accent-fill: #fb7a24;
+  --on-accent: #111111;
   --violet: #a39bff;
   --violet-soft: rgb(163 155 255 / 0.13);
   --peach: #ffb070;
@@ -69,7 +74,7 @@
   --danger-soft: rgb(255 112 133 / 0.13);
 
   --shadow-color: 0 0% 0%;
-  --ring: #ff5c8d;
+  --ring: #ff8a3d;
 
   --chart-1: #338ced;
   --chart-dennis: #9887ef;
@@ -91,6 +96,8 @@
   --color-on-primary: var(--on-primary);
   --color-rose: var(--rose);
   --color-rose-soft: var(--rose-soft);
+  --color-accent: var(--accent-fill);
+  --color-on-accent: var(--on-accent);
   --color-violet: var(--violet);
   --color-violet-soft: var(--violet-soft);
   --color-peach: var(--peach);

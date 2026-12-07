@@ -9,6 +9,7 @@ import { hasErrors, imageError, optional, requiredError } from '@/lib/validation
 import { ImageField } from '../image-search/ImageField';
 import { ANIME_STATUS_META, GENRE_SUGGESTIONS } from './config';
 import { normalizeGenres } from './genres';
+import { clampWatched } from './progress';
 
 interface AnimeFormProps {
   anime?: Anime;
@@ -29,6 +30,7 @@ export function AnimeForm({ anime, onClose, onSave }: AnimeFormProps) {
     genres: anime?.genres ?? [],
     status: anime?.status ?? ('planned' as AnimeStatus),
     episodes: anime?.episodes,
+    episodesWatched: anime?.episodesWatched,
     watchedAt: anime?.watchedAt ?? '',
     notes: anime?.notes ?? '',
     interestedBy: anime?.interestedBy ?? ([] as Person[]),
@@ -47,6 +49,7 @@ export function AnimeForm({ anime, onClose, onSave }: AnimeFormProps) {
         genres: draft.genres,
         status: draft.status,
         episodes: draft.episodes,
+        episodesWatched: clampWatched(draft.episodesWatched, draft.episodes),
         watchedAt: optional(draft.watchedAt),
         notes: optional(draft.notes),
         interestedBy: draft.interestedBy.length ? draft.interestedBy : undefined,
@@ -62,6 +65,7 @@ export function AnimeForm({ anime, onClose, onSave }: AnimeFormProps) {
       <FormGrid>
         <SelectField label="Status" value={draft.status} options={STATUS_OPTIONS} onChange={(v) => set('status', v)} />
         <NumberField label="Anzahl Episoden" value={draft.episodes} min={0} onChange={(v) => set('episodes', v)} />
+        <NumberField label="Folgen gesehen" value={draft.episodesWatched} min={0} max={draft.episodes} onChange={(v) => set('episodesWatched', v)} />
         <TextField label="Gesehen am" type="date" value={draft.watchedAt} onChange={(v) => set('watchedAt', v)} />
 
       </FormGrid>

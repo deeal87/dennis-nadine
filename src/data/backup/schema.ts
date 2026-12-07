@@ -62,6 +62,7 @@ export const SCHEMAS: Record<StoreName, Schema> = {
     nadineRating: rating,
     sharedRating: rating,
     episodes: { type: 'number', min: 0, integer: true },
+    episodesWatched: { type: 'number', min: 0, integer: true },
     watchedAt: optionalDate,
     notes: optionalText,
     interestedBy: { type: 'stringArray', enum: ['dennis', 'nadine'] },

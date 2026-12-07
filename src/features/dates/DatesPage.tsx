@@ -72,6 +72,7 @@ export default function DatesPage() {
     <>
       <PageHeader
         emoji="📍"
+        kicker="デート"
         title="Unsere Abenteuer"
         subtitle="Orte, Restaurants, Ausflüge – wo wir waren und wo wir noch hinwollen."
         actions={

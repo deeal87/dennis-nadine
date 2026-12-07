@@ -75,7 +75,7 @@ export default function StatsPage() {
 
   return (
     <>
-      <PageHeader emoji="📊" title="Unser Jahr" subtitle="Was ihr zusammen erlebt habt – in Zahlen." />
+      <PageHeader emoji="📊" kicker="私たちの一年" title="Unser Jahr" subtitle="Was ihr zusammen erlebt habt – in Zahlen." />
 
       <div className="mb-6">
         <FilterChips label="Zeitraum" filters={filters} value={period} onChange={(id) => setPeriod(id as Period)} />

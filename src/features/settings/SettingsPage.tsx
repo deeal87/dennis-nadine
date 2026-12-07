@@ -43,7 +43,7 @@ export default function SettingsPage() {
 
   return (
     <>
-      <PageHeader emoji="⚙️" title="Einstellungen" subtitle="Konto, Aussehen, Backups und alles rund um eure Daten." />
+      <PageHeader emoji="⚙️" kicker="設定" title="Einstellungen" subtitle="Konto, Aussehen, Backups und alles rund um eure Daten." />
       <div className="grid gap-6 lg:grid-cols-2">
         <AccountSection />
 

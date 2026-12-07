@@ -30,6 +30,9 @@ export function Hero() {
         <div>
           <p className="text-[15px] text-muted">
             {COUPLE.dennis.nickname} & {COUPLE.nadine.nickname}
+            <span className="ml-2 text-[13px] tracking-[0.08em] text-rose" lang="ja">
+              ふたりの世界
+            </span>
           </p>
           <h1 id="hero-title" className="mt-2 text-[clamp(2.5rem,7vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
             Dennis{' '}
