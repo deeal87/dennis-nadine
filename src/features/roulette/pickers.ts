@@ -1,3 +1,4 @@
+import { normalizeGenres } from '@/features/anime/genres';
 /**
  * Random pickers for "Was machen wir heute?". Pure: they take data + a random
  * source and return a presentation model for the roulette dialog.
@@ -37,7 +38,7 @@ export function animeToPick(anime: Anime): PickResult {
     title: anime.title,
     emoji: '🎬',
     kindLabel: '🎬 Anime-Abend',
-    lines: [`${status.emoji} ${status.label}`, ...(anime.genres.length ? [anime.genres.join(' · ')] : [])],
+    lines: [`${status.emoji} ${status.label}`, ...(anime.genres.length ? [normalizeGenres(anime.genres).join(' · ')] : [])],
     imageUrl: anime.coverUrl,
     href: withDetail(PATHS.anime, anime.id),
   };

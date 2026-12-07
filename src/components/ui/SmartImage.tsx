@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { toSafeUrl } from '@/lib/url';
+import { IllustratedPlaceholder } from './IllustratedPlaceholder';
 
 interface SmartImageProps {
   src?: string;
@@ -25,7 +26,7 @@ export function SmartImage({ src, alt, aspect = 'aspect-[4/3]', className, fallb
   const showImage = safeSrc && failedSrc !== safeSrc;
 
   return (
-    <div className={cn('relative overflow-hidden bg-surface-2', aspect, className)}>
+    <div className={cn('relative overflow-hidden bg-surface-2 [container-type:inline-size]', aspect, className)}>
       {showImage ? (
         <>
           {!loaded && <div className="skeleton absolute inset-0" aria-hidden />}
@@ -41,29 +42,8 @@ export function SmartImage({ src, alt, aspect = 'aspect-[4/3]', className, fallb
           />
         </>
       ) : (
-        (fallback ?? <ImagePlaceholder emoji={fallbackEmoji} label={alt} />)
+        (fallback ?? <IllustratedPlaceholder emoji={fallbackEmoji} label={alt} />)
       )}
-    </div>
-  );
-}
-
-/** Illustrated placeholder: soft gradient, wave pattern and a big emoji. */
-function ImagePlaceholder({ emoji, label, seed = label }: { emoji: string; label: string; seed?: string }) {
-  const hue = [...seed].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 360;
-  return (
-    <div
-      role="img"
-      aria-label={label}
-      className="absolute inset-0 grid place-items-center"
-      style={{
-        backgroundColor: `hsl(${hue} 70% 88% / 0.5)`,
-        backgroundImage: `radial-gradient(circle at 30% 20%, hsl(${hue} 90% 85% / .7), transparent 60%), radial-gradient(circle at 80% 90%, hsl(${(hue + 60) % 360} 80% 80% / .6), transparent 55%)`,
-      }}
-    >
-      <div className="pattern-waves absolute inset-0" aria-hidden />
-      <span className="relative text-5xl drop-shadow-sm" aria-hidden>
-        {emoji}
-      </span>
     </div>
   );
 }

@@ -48,10 +48,16 @@ export function OPTIONS(): Response {
   return preflight();
 }
 
+/** Details stay in the server log – the response never reveals internals. */
+function serverError(error: unknown): Response {
+  console.error('state API failed', error);
+  return json({ error: 'server' }, 500);
+}
+
 export function GET(request: Request): Promise<Response> {
-  return handleGet(request, connectRedis()).catch((error: unknown) => json({ error: 'server', message: String(error) }, 500));
+  return handleGet(request, connectRedis()).catch(serverError);
 }
 
 export function PUT(request: Request): Promise<Response> {
-  return handlePut(request, connectRedis()).catch((error: unknown) => json({ error: 'server', message: String(error) }, 500));
+  return handlePut(request, connectRedis()).catch(serverError);
 }

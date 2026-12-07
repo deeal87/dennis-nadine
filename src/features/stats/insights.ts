@@ -2,6 +2,7 @@
  * Pure calculations behind "Unser Jahr". Everything works on plain arrays so
  * it can be tested without a database.
  */
+import { normalizeGenres } from '../anime/genres';
 import type { Anime, BaseEntity, BucketItem, DatePlace, Funko, LegoSet, Memory, Person, Recipe, TimelineEvent } from '@/types/models';
 
 export type MomentKind = 'anime' | 'date' | 'memory' | 'bucket' | 'timeline';
@@ -122,7 +123,7 @@ export function topGenres(anime: readonly Anime[], period: Period, limit = 6): A
   const counts = new Map<string, number>();
   for (const a of anime) {
     if (!inPeriod(a.watchedAt, period) && !inPeriod(day(a.createdAt), period)) continue;
-    for (const genre of a.genres) counts.set(genre, (counts.get(genre) ?? 0) + 1);
+    for (const genre of normalizeGenres(a.genres)) counts.set(genre, (counts.get(genre) ?? 0) + 1);
   }
   return [...counts]
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'de'))

@@ -1,3 +1,4 @@
+import { normalizeGenres } from './genres';
 import type { Anime } from '@/types/models';
 import { MediaCard, EditDeleteActions } from '@/components/cards/MediaCard';
 import { Tag } from '@/components/ui/Tag';
@@ -44,7 +45,7 @@ export function AnimeCard({ anime, inTop3, top3Full, onOpen, onEdit, onDelete, o
       }
     >
       <InterestBadges people={anime.interestedBy} />
-      {anime.genres.length > 0 && <p className="line-clamp-1">{anime.genres.join(' · ')}</p>}
+      {anime.genres.length > 0 && <p className="line-clamp-1">{normalizeGenres(anime.genres).join(' · ')}</p>}
       <RatingsSummary ratings={anime} />
     </MediaCard>
   );

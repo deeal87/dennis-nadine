@@ -11,8 +11,8 @@ const date = (id: string, extra: Partial<DatePlace>): DatePlace => ({ ...base(id
 describe('insights', () => {
   const data = world({
     anime: [
-      anime('a', { status: 'completed', watchedAt: '2026-03-04', genres: ['Action', 'Fantasy'], dennisRating: 5, nadineRating: 4, updatedBy: 'nadine' }),
-      anime('b', { status: 'planned', genres: ['Fantasy'] }),
+      anime('a', { status: 'completed', watchedAt: '2026-03-04', genres: ['Action', 'Fantasy', 'Abenteuer'], dennisRating: 5, nadineRating: 4, updatedBy: 'nadine' }),
+      anime('b', { status: 'planned', genres: ['Fantasy', 'Adventure'] }),
     ],
     dates: [date('d', { date: '2025-12-24', dennisRating: 3, nadineRating: 3, updatedBy: 'dennis' }), date('e', { status: 'todo', date: '2026-01-01' })],
     bucket: [{ ...base('x'), title: 'Kyoto', category: 'reisen', priority: 'high', done: true, date: '2026-03-20' } satisfies BucketItem],
@@ -41,7 +41,7 @@ describe('insights', () => {
   });
 
   it('ranks genres and compares ratings', () => {
-    expect(topGenres(data.anime, '2026')).toEqual([{ label: 'Fantasy', value: 2 }, { label: 'Action', value: 1 }]);
+    expect(topGenres(data.anime, '2026')).toEqual([{ label: 'Abenteuer', value: 2 }, { label: 'Fantasy', value: 2 }, { label: 'Action', value: 1 }]);
     expect(ratingMatch(data, 'all')).toMatchObject({ pairs: 2, dennis: 4, nadine: 3.5, agreement: 88 });
     expect(ratingMatch(world({}), 'all')).toBeNull();
   });

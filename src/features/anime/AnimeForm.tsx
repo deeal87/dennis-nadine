@@ -8,6 +8,7 @@ import { useDraft } from '@/hooks/useDraft';
 import { hasErrors, imageError, optional, requiredError } from '@/lib/validation';
 import { ImageField } from '../image-search/ImageField';
 import { ANIME_STATUS_META, GENRE_SUGGESTIONS } from './config';
+import { normalizeGenres } from './genres';
 
 interface AnimeFormProps {
   anime?: Anime;
@@ -77,11 +78,11 @@ export function AnimeForm({ anime, onClose, onSave }: AnimeFormProps) {
             setDraft((d) => ({
               ...d,
               episodes: d.episodes ?? meta?.episodes,
-              genres: d.genres.length ? d.genres : (meta?.genres ?? []).slice(0, 4),
+              genres: d.genres.length ? d.genres : normalizeGenres(meta?.genres ?? []).slice(0, 4),
             })),
         }}
       />
-      <TagInput label="Genre" value={draft.genres} onChange={(v) => set('genres', v)} suggestions={GENRE_SUGGESTIONS} />
+      <TagInput label="Genre" value={draft.genres} onChange={(v) => set('genres', normalizeGenres(v))} suggestions={GENRE_SUGGESTIONS} />
       <ChipGroup label="Wessen Wunsch?" options={PERSON_OPTIONS} value={draft.interestedBy} onChange={(v) => set('interestedBy', v)} />
       <RatingsEditor value={draft.ratings} onChange={(ratings) => setDraft((d) => ({ ...d, ratings }))} />
       <TextAreaField label="Notizen" value={draft.notes} onChange={(v) => set('notes', v)} placeholder="Lieblingsfolge, Zitate, wo wir aufgehört haben …" />

@@ -1,3 +1,4 @@
+import { normalizeGenres } from './genres';
 import { useMemo, useState } from 'react';
 import { ImageDown, Plus } from 'lucide-react';
 import type { Anime } from '@/types/models';
@@ -148,7 +149,7 @@ export default function AnimePage() {
               {ANIME_STATUS_META[selected.status].emoji} {ANIME_STATUS_META[selected.status].label}
             </Tag>
           }
-          subtitle={selected.genres.join(' · ')}
+          subtitle={normalizeGenres(selected.genres).join(' · ')}
           onEdit={() => editor.openEdit(selected)}
           onDelete={() => void remove(selected)}
         >
