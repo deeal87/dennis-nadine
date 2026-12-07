@@ -77,7 +77,6 @@ Details:
 - Abgeglichen wird **pro Eintrag** (neuere Version gewinnt, Löschungen werden gemerkt). Bearbeitet ihr gleichzeitig verschiedene Dinge, geht nichts verloren.
 - Jeder Eintrag merkt sich, wer ihn zuletzt geändert hat – die Startseite zeigt „Zuletzt bei euch“.
 - Status-Wölkchen oben/links: *Gespeichert*, *Speichert …*, *Offline – wird nachgeholt*. Offline geht alles weiter und wird später nachgeholt.
-- Beim ersten Login übernimmt ein Gerät einmalig den alten Stand aus „GitHub speichern“ (Branch `sync-data`).
 
 **Server:** Vercel-Funktion `api/state.ts` + Upstash Redis (kostenlos). Der Server speichert nur verschlüsselten Datensalat und prüft per Versionsnummer, dass niemand den Stand des anderen überschreibt.
 

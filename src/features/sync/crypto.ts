@@ -35,10 +35,6 @@ export function toHex(bytes: Uint8Array): string {
   return [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-export function randomHex(length = 16): string {
-  return toHex(crypto.getRandomValues(new Uint8Array(length)));
-}
-
 export function toBase64(bytes: Uint8Array): string {
   let binary = '';
   for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
@@ -95,14 +91,4 @@ export async function decryptState(file: SyncFile, key: CryptoKey): Promise<stri
   const decrypted = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromBase64(file.cipher.iv) }, key, fromBase64(file.data)));
   const raw = file.cipher.compression === 'gzip' ? await pipe(decrypted, new DecompressionStream('gzip')) : decrypted;
   return decoder.decode(raw);
-}
-
-/** Tries a password against a remote file: the key if it opens it, otherwise null. */
-export async function unlockSyncFile(file: SyncFile, password: string): Promise<{ key: CryptoKey; plaintext: string } | null> {
-  const key = await deriveSyncKey(password, file.kdf.salt, file.kdf.iterations);
-  try {
-    return { key, plaintext: await decryptState(file, key) };
-  } catch {
-    return null;
-  }
 }

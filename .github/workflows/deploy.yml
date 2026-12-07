@@ -2,8 +2,6 @@ name: Dennis ❤️ Nadine – Build & Deploy
 
 on:
   push:
-    # The encrypted shared state lives on its own branch – saving must not rebuild the site.
-    branches-ignore: [sync-data]
   pull_request:
   workflow_dispatch:
 
