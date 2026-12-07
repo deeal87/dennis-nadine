@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { toSafeUrl } from '@/lib/url';
-import { IllustratedPlaceholder } from './IllustratedPlaceholder';
+import { ImagePlaceholder } from './ImagePlaceholder';
 
 interface SmartImageProps {
   src?: string;
@@ -11,6 +11,7 @@ interface SmartImageProps {
   className?: string;
   /** Rendered when there is no image or it fails to load. */
   fallback?: ReactNode;
+  /** Kept for call-site compatibility; the placeholder is typographic now. */
   fallbackEmoji?: string;
   eager?: boolean;
 }
@@ -19,7 +20,7 @@ interface SmartImageProps {
  * Lazy image with fixed aspect ratio and graceful fallback. External images
  * never block rendering; broken URLs show an illustrated placeholder.
  */
-export function SmartImage({ src, alt, aspect = 'aspect-[4/3]', className, fallback, fallbackEmoji = '✨', eager }: SmartImageProps) {
+export function SmartImage({ src, alt, aspect = 'aspect-[4/3]', className, fallback, eager }: SmartImageProps) {
   const safeSrc = toSafeUrl(src) ?? (src?.startsWith('data:image/') ? src : undefined);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -42,7 +43,7 @@ export function SmartImage({ src, alt, aspect = 'aspect-[4/3]', className, fallb
           />
         </>
       ) : (
-        (fallback ?? <IllustratedPlaceholder emoji={fallbackEmoji} label={alt} />)
+        (fallback ?? <ImagePlaceholder label={alt} />)
       )}
     </div>
   );

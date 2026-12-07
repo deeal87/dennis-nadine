@@ -23,7 +23,7 @@ export function SplitBar({ counts }: { counts: Record<Person, number> }) {
           <span
             key={p}
             title={`${COUPLE[p].name}: ${counts[p]} Einträge`}
-            className="flex items-center rounded-[4px] px-2 text-xs font-extrabold text-white transition-[flex-grow] duration-500"
+            className="flex items-center rounded-[4px] px-2 text-xs font-semibold text-white transition-[flex-grow] duration-500"
             style={{ flexGrow: counts[p], flexBasis: 0, background: COLOR[p] }}
           >
             {share(p) >= LABEL_MIN_SHARE && percent(p)}
@@ -34,7 +34,7 @@ export function SplitBar({ counts }: { counts: Record<Person, number> }) {
         {PEOPLE.map((p) => (
           <span key={p} className="inline-flex items-center gap-2">
             <span className="size-3 rounded-[3px]" style={{ background: COLOR[p] }} aria-hidden />
-            <span className="font-bold">{COUPLE[p].name}</span>
+            <span className="font-medium">{COUPLE[p].name}</span>
             <span className="text-muted">{counts[p]} Einträge</span>
           </span>
         ))}

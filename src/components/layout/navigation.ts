@@ -27,7 +27,7 @@ export const NAV_SETTINGS: NavItem = { to: PATHS.settings, label: 'Einstellungen
 
 export const NAV_GROUPS: NavGroup[] = [
   { items: [NAV_HOME] },
-  { label: '❤️ Unsere Welt', items: [NAV_TIMELINE, NAV_BUCKET, NAV_STATS] },
+  { label: 'Unsere Welt', items: [NAV_TIMELINE, NAV_BUCKET, NAV_STATS] },
   { label: 'Zusammen', items: [NAV_ANIME, NAV_RECIPES, NAV_DATES] },
   { label: 'Sammlungen', items: [NAV_FUNKOS, NAV_LEGO, NAV_MEMORIES] },
 ];

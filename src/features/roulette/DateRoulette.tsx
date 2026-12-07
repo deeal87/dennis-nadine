@@ -23,8 +23,8 @@ interface DateRouletteProps {
 type Mode = 'ours' | 'discover';
 
 const MODES: Array<{ id: Mode; label: string; hint: string }> = [
-  { id: 'ours', label: '💞 Unsere Orte', hint: 'Aus euren gespeicherten Abenteuern' },
-  { id: 'discover', label: '🧭 Neu entdecken', hint: 'Echte Orte aus OpenStreetMap' },
+  { id: 'ours', label: 'Unsere Orte', hint: 'Aus euren gespeicherten Abenteuern' },
+  { id: 'discover', label: 'Neu entdecken', hint: 'Echte Orte aus OpenStreetMap' },
 ];
 
 const TYPE_OPTIONS = DISCOVER_TYPES.map((t) => ({ value: t.id, label: t.label, emoji: t.emoji }));
@@ -55,7 +55,7 @@ export function DateRoulette({ open, onClose, places }: DateRouletteProps) {
         notes: `Entdeckt mit dem Date-Roulette (OpenStreetMap)${place.website ? ` · ${place.website}` : ''}`,
         photoUrl: place.imageUrl,
       });
-      toast({ message: `„${place.name}“ steht jetzt auf eurer Liste 💞` });
+      toast({ message: `„${place.name}“ steht jetzt auf eurer Liste` });
       return true;
     } catch {
       toast({ tone: 'error', message: 'Speichern fehlgeschlagen.' });
@@ -71,16 +71,16 @@ export function DateRoulette({ open, onClose, places }: DateRouletteProps) {
       id: place.id,
       title: place.name,
       emoji: type.emoji,
-      kindLabel: `${type.emoji} ${type.label}`,
+      kindLabel: `${type.label}`,
       lines: [
-        ...(place.address || place.city ? [`📍 ${place.address ?? place.city}`] : []),
-        ...(place.cuisine ? [`🍽️ ${place.cuisine}`] : []),
-        '✨ Völlig neu für euch',
+        ...(place.address || place.city ? [`${place.address ?? place.city}`] : []),
+        ...(place.cuisine ? [`${place.cuisine}`] : []),
+        'Völlig neu für euch',
       ],
       imageUrl: place.imageUrl,
       mapsUrl: mapsSearchUrl([place.name, place.address ?? place.city].filter(Boolean).join(', ')),
       source: { label: 'Gefunden auf OpenStreetMap – Angaben ohne Gewähr', url: place.osmUrl },
-      action: { label: '💾 Zu unseren Dates', doneLabel: 'Gespeichert', run: () => save(place) },
+      action: { label: 'Zu unseren Dates', doneLabel: 'Gespeichert', run: () => save(place) },
     };
   };
 
@@ -105,7 +105,7 @@ export function DateRoulette({ open, onClose, places }: DateRouletteProps) {
       }
       controls={
         <>
-          <div role="radiogroup" aria-label="Woher soll die Idee kommen?" className="grid grid-cols-2 gap-2 rounded-3xl bg-surface-2 p-1.5">
+          <div role="radiogroup" aria-label="Woher soll die Idee kommen?" className="grid grid-cols-2 gap-2 rounded-2xl bg-surface-2 p-1.5">
             {MODES.map((m) => (
               <button
                 key={m.id}
@@ -114,8 +114,8 @@ export function DateRoulette({ open, onClose, places }: DateRouletteProps) {
                 aria-checked={mode === m.id}
                 onClick={() => setMode(m.id)}
                 className={cn(
-                  'flex min-h-14 flex-col items-center justify-center rounded-2xl px-2 py-1.5 text-sm font-bold transition',
-                  mode === m.id ? 'bg-surface text-rose shadow-[var(--shadow-soft)]' : 'text-muted hover:text-ink',
+                  'flex min-h-14 flex-col items-center justify-center rounded-xl px-2 py-1.5 text-sm font-medium transition',
+                  mode === m.id ? 'bg-surface text-ink shadow-[var(--shadow-soft)]' : 'text-muted hover:text-ink',
                 )}
               >
                 {m.label}

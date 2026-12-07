@@ -86,7 +86,7 @@ export default function BucketListPage() {
             }
           />
         ) : visible.length === 0 ? (
-          <p className="py-10 text-center text-muted">In dieser Kategorie ist noch nichts geplant. ✨</p>
+          <p className="py-10 text-center text-muted">In dieser Kategorie ist noch nichts geplant.</p>
         ) : (
           <ul className="flex flex-col gap-3">
             {visible.map((item) => {
@@ -104,18 +104,18 @@ export default function BucketListPage() {
                     aria-label={`${item.title} ${item.done ? 'als offen markieren' : 'als erledigt markieren'}`}
                     onClick={(e) => toggle(item, e.clientX, e.clientY)}
                     className={cn(
-                      'grid size-11 shrink-0 place-items-center rounded-2xl border-2 text-xl transition active:scale-90',
+                      'grid size-11 shrink-0 place-items-center rounded-xl border-2 text-xl transition active:scale-90',
                       item.done ? 'border-mint bg-mint-soft' : 'border-line hover:border-rose',
                     )}
                   >
                     {item.done ? '✅' : <span aria-hidden>{meta.emoji}</span>}
                   </button>
                   <div className="min-w-0 flex-1 pt-1">
-                    <p className={cn('font-bold', item.done && 'text-muted line-through decoration-rose/60 decoration-2')}>{item.title}</p>
+                    <p className={cn('font-medium', item.done && 'text-muted line-through decoration-rose/60 decoration-2')}>{item.title}</p>
                     {item.description && <p className="text-sm text-muted">{item.description}</p>}
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       <Tag>
-                        {meta.emoji} {meta.label}
+                        {meta.label}
                       </Tag>
                       <Tag tone={PRIORITY_TONE[item.priority]}>Priorität: {PRIORITY_META[item.priority].label}</Tag>
                       {item.date && <Tag tone={item.done ? 'mint' : 'peach'}>{item.done ? `Erledigt ${formatDate(item.date)}` : `Ziel ${formatDate(item.date)}`}</Tag>}

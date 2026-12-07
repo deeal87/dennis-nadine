@@ -1,7 +1,6 @@
 import { Suspense, useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { SearchDialog } from '@/features/search/SearchDialog';
-import { SkyBackground } from '../animations/SkyBackground';
 import { ErrorBoundary } from './ErrorBoundary';
 import { BottomNav, MobileTopBar } from './MobileNav';
 import { PageSkeleton } from './PageSkeleton';
@@ -33,15 +32,14 @@ export function AppShell() {
     <div className="flex min-h-dvh">
       <a
         href="#main"
-        className="fixed left-4 top-4 z-[80] -translate-y-24 rounded-full bg-ink px-4 py-2 font-bold text-bg transition focus:translate-y-0"
+        className="fixed left-4 top-4 z-[80] -translate-y-24 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-bg transition focus:translate-y-0"
       >
         Zum Inhalt springen
       </a>
-      <SkyBackground />
       <Sidebar onSearch={() => setSearchOpen(true)} />
       <div className="flex min-w-0 flex-1 flex-col">
         <MobileTopBar onSearch={() => setSearchOpen(true)} />
-        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 pb-32 pt-6 outline-none sm:px-6 lg:px-10 lg:pb-12 lg:pt-10">
+        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 pb-32 pt-8 outline-none sm:px-6 lg:px-12 lg:pb-16 lg:pt-12">
           <ErrorBoundary key={location.pathname}>
             <Suspense fallback={<PageSkeleton />}>
               <div key={location.pathname} className="animate-fade-up">

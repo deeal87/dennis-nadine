@@ -41,10 +41,10 @@ export function DetailModal({ open, onClose, title, subtitle, image, fallbackEmo
       }
     >
       <div className="flex flex-col gap-5">
-        {!hideImage && <SmartImage src={image} alt={title} aspect="aspect-[16/9]" fallbackEmoji={fallbackEmoji} className="rounded-3xl" eager />}
+        {!hideImage && <SmartImage src={image} alt={title} aspect="aspect-[16/9]" fallbackEmoji={fallbackEmoji} className="rounded-2xl" eager />}
         <div>
           {badges && <div className="mb-2 flex flex-wrap gap-1.5">{badges}</div>}
-          <p className="font-display text-2xl font-semibold sm:text-3xl" aria-hidden>
+          <p className="text-2xl font-semibold sm:text-3xl" aria-hidden>
             {title}
           </p>
           {subtitle && <div className="mt-1 text-muted">{subtitle}</div>}
@@ -58,7 +58,7 @@ export function DetailModal({ open, onClose, title, subtitle, image, fallbackEmo
 export function DetailSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-2">
-      <h3 className="text-sm font-extrabold uppercase tracking-wider text-muted">{title}</h3>
+      <h3 className="text-sm font-semibold uppercase tracking-wider text-muted">{title}</h3>
       <div className="leading-relaxed">{children}</div>
     </section>
   );
@@ -71,9 +71,9 @@ export function FactList({ facts }: { facts: Array<[label: string, value: ReactN
   return (
     <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
       {visible.map(([label, value]) => (
-        <div key={label} className="rounded-2xl bg-surface-2 px-3 py-2">
-          <dt className="text-xs font-bold text-muted">{label}</dt>
-          <dd className="font-bold">{value}</dd>
+        <div key={label} className="rounded-xl bg-surface-2 px-3 py-2">
+          <dt className="text-xs font-medium text-muted">{label}</dt>
+          <dd className="font-medium">{value}</dd>
         </div>
       ))}
     </dl>

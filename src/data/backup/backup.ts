@@ -96,7 +96,7 @@ export function analyzeBackup(json: string): BackupAnalysis {
   if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return fail('Unbekanntes Dateiformat.');
 
   const file = parsed as Partial<Record<keyof BackupFile, unknown>>;
-  if (file.app !== BACKUP_APP_ID) return fail('Diese Datei ist kein Dennis ❤️ Nadine Backup.');
+  if (file.app !== BACKUP_APP_ID) return fail('Diese Datei ist kein Dennis & Nadine Backup.');
   if (typeof file.version !== 'number' || !Number.isInteger(file.version) || file.version < 1) {
     return fail('Die Versionsnummer des Backups fehlt oder ist ungültig.');
   }

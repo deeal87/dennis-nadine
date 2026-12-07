@@ -12,7 +12,7 @@ interface ChipLook {
 }
 
 export function describeSync({ phase, pending }: SyncStatus): ChipLook {
-  if (phase === 'syncing') return { icon: LoaderCircle, label: 'Speichert …', tone: 'text-violet', spin: true };
+  if (phase === 'syncing') return { icon: LoaderCircle, label: 'Speichert …', tone: 'text-muted', spin: true };
   if (phase === 'offline') return { icon: CloudOff, label: pending ? 'Offline – wird nachgeholt' : 'Offline', tone: 'text-muted' };
   if (phase === 'not-configured') return { icon: CloudAlert, label: 'Nur auf diesem Gerät', tone: 'text-muted' };
   if (phase === 'signed-out' || phase === 'error') return { icon: CloudAlert, label: phase === 'error' ? 'Sync-Problem' : 'Bitte anmelden', tone: 'text-danger' };
@@ -31,7 +31,7 @@ export function SyncChip({ compact = false }: { compact?: boolean }) {
       title={status.message ?? label}
       aria-label={`Synchronisierung: ${label}`}
       className={cn(
-        'inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-extrabold transition hover:border-violet/40',
+        'inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2 text-xs font-medium transition hover:bg-surface-2',
         tone,
         compact && 'px-2.5',
       )}

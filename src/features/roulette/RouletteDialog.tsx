@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { Check, LoaderCircle, RotateCcw } from 'lucide-react';
+import { Check, Dices, LoaderCircle, RotateCcw } from 'lucide-react';
 import { Modal } from '@/components/ui/Modal';
 import { Button, buttonClasses } from '@/components/ui/Button';
 import { SmartImage } from '@/components/ui/SmartImage';
@@ -57,7 +57,7 @@ type Phase =
   | { name: 'empty' }
   | { name: 'error'; message: string };
 
-function RouletteBody({ headline = '✨ Euer nächstes Abenteuer ✨', spin, emptyText, emptyAction, controls, spinLabel = 'Überrasche uns ❤️', onClose }: Omit<RouletteDialogProps, 'open' | 'title'>) {
+function RouletteBody({ headline = 'Euer nächstes Abenteuer', spin, emptyText, emptyAction, controls, spinLabel = 'Überrasche uns', onClose }: Omit<RouletteDialogProps, 'open' | 'title'>) {
   const [phase, setPhase] = useState<Phase>({ name: 'idle' });
   const resultRef = useRef<HTMLDivElement>(null);
   const lastId = useRef<string | undefined>(undefined);
@@ -115,66 +115,51 @@ function RouletteBody({ headline = '✨ Euer nächstes Abenteuer ✨', spin, emp
           <button
             type="button"
             onClick={start}
-            className="group grid size-56 place-items-center rounded-[2.5rem] bg-gradient-to-br from-rose via-violet to-peach p-1 shadow-[var(--shadow-lift)] transition hover:scale-[1.03] active:scale-95"
+            className="group flex size-52 flex-col items-center justify-center gap-3 rounded-[2rem] bg-ink text-bg transition hover:scale-[1.02] active:scale-[0.98]"
           >
-            <span className="grid size-full place-items-center rounded-[2.3rem] bg-surface/90 px-4 text-center">
-              <span>
-                <span className="block text-6xl transition group-hover:rotate-12" aria-hidden>
-                  🎲
-                </span>
-                <span className="mt-3 block font-display text-xl font-semibold">{spinLabel}</span>
-              </span>
-            </span>
+            <Dices className="size-8 transition duration-500 group-hover:rotate-[20deg]" strokeWidth={1.5} aria-hidden />
+            <span className="px-4 text-center text-[15px] font-semibold">{spinLabel}</span>
           </button>
         )}
 
         {phase.name === 'countdown' && (
           <div
-            className="grid size-56 place-items-center rounded-[2.5rem] bg-gradient-to-br from-rose via-violet to-peach text-white shadow-[var(--shadow-lift)] [animation:spin-card_.55s_ease-in-out_infinite]"
+            className="grid size-52 place-items-center rounded-[2rem] bg-ink text-bg [animation:spin-card_.55s_ease-in-out_infinite]"
             role="status"
             aria-live="assertive"
           >
-            <span className="font-display text-8xl font-bold drop-shadow">{phase.value}</span>
+            <span className="text-8xl font-semibold tracking-tighter tabular-nums">{phase.value}</span>
           </div>
         )}
 
         {phase.name === 'searching' && (
           <div className="flex flex-col items-center gap-3 text-center" role="status">
-            <LoaderCircle className="size-10 animate-spin text-violet" aria-hidden />
-            <p className="font-bold">Wir suchen etwas Schönes für euch …</p>
+            <LoaderCircle className="size-8 animate-spin text-muted" aria-hidden />
+            <p className="font-medium">Wir suchen etwas Schönes für euch …</p>
           </div>
         )}
 
         {phase.name === 'error' && (
           <div className="text-center" role="alert">
-            <p className="text-5xl" aria-hidden>
-              🌧️
-            </p>
-            <p className="mt-3 font-bold">{phase.message}</p>
+            <p className="font-medium">{phase.message}</p>
           </div>
         )}
 
         {phase.name === 'empty' && (
           <div className="text-center">
-            <p className="text-5xl" aria-hidden>
-              🫧
-            </p>
-            <p className="mt-3 font-bold">{emptyText}</p>
+            <p className="max-w-xs text-muted">{emptyText}</p>
             {emptyAction && <div className="mt-4">{emptyAction}</div>}
           </div>
         )}
 
         {phase.name === 'result' && (
           <div ref={resultRef} className="w-full [animation:flip-in_.6s_cubic-bezier(.2,.8,.3,1.1)_both]" role="status" aria-live="polite">
-            <p className="mb-3 text-center font-display text-lg font-semibold text-rose">{headline}</p>
+            <p className="mb-3 text-center text-[13px] text-muted">{headline}</p>
             <div className="card overflow-hidden">
               {phase.result.imageUrl && <SmartImage src={phase.result.imageUrl} alt={phase.result.title} aspect="aspect-[16/8]" fallbackEmoji={phase.result.emoji} />}
               <div className="flex flex-col items-center gap-2 p-5 text-center">
-                <span className="text-4xl" aria-hidden>
-                  {phase.result.emoji}
-                </span>
+                <p className="text-[13px] font-medium text-muted">{phase.result.kindLabel}</p>
                 <h3 className="text-2xl font-semibold sm:text-3xl">{phase.result.title}</h3>
-                <p className="font-bold text-violet">{phase.result.kindLabel}</p>
                 {phase.result.lines.map((line) => (
                   <p key={line} className="text-muted">
                     {line}

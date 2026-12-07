@@ -56,17 +56,17 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             <div
               key={toast.id}
               role={toast.tone === 'error' ? 'alert' : 'status'}
-              className="glass pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-2xl py-2 pl-4 pr-2 shadow-[var(--shadow-lift)] [animation:toast-in_.3s_ease-out_both]"
+              className="glass pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-xl py-2 pl-4 pr-2 shadow-[var(--shadow-lift)] [animation:toast-in_.3s_ease-out_both]"
             >
               <Icon
-                className={cn('size-5 shrink-0', toast.tone === 'error' ? 'text-danger' : toast.tone === 'info' ? 'text-violet' : 'text-mint')}
+                className={cn('size-5 shrink-0', toast.tone === 'error' ? 'text-danger' : toast.tone === 'info' ? 'text-ink' : 'text-mint')}
                 aria-hidden
               />
-              <p className="min-w-0 flex-1 py-1.5 text-sm font-semibold">{toast.message}</p>
+              <p className="min-w-0 flex-1 py-1.5 text-sm font-medium">{toast.message}</p>
               {toast.action && (
                 <button
                   type="button"
-                  className="min-h-10 rounded-full px-3 text-sm font-extrabold text-rose hover:bg-rose-soft"
+                  className="min-h-10 rounded-full px-3 text-sm font-semibold text-ink underline-offset-4 hover:underline"
                   onClick={() => {
                     toast.action?.onClick();
                     dismiss(toast.id);

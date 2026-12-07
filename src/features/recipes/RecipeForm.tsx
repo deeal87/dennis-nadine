@@ -108,7 +108,7 @@ export function RecipeForm({ recipe, onClose, onSave }: RecipeFormProps) {
 
   return (
     <FormModal open onClose={onClose} title={recipe ? 'Rezept bearbeiten' : 'Rezept hinzufügen'} onSubmit={submit}>
-      <div role="radiogroup" aria-label="Art des Rezepts" className="grid grid-cols-2 gap-2 rounded-3xl bg-surface-2 p-1.5">
+      <div role="radiogroup" aria-label="Art des Rezepts" className="grid grid-cols-2 gap-2 rounded-2xl bg-surface-2 p-1.5">
         {KIND_TABS.map((tab) => (
           <button
             key={tab.value}
@@ -117,11 +117,11 @@ export function RecipeForm({ recipe, onClose, onSave }: RecipeFormProps) {
             aria-checked={draft.kind === tab.value}
             onClick={() => set('kind', tab.value)}
             className={cn(
-              'min-h-11 rounded-2xl px-3 text-sm font-bold transition',
-              draft.kind === tab.value ? 'bg-surface text-rose shadow-[var(--shadow-soft)]' : 'text-muted hover:text-ink',
+              'min-h-11 rounded-xl px-3 text-sm font-medium transition',
+              draft.kind === tab.value ? 'bg-surface text-ink shadow-[var(--shadow-soft)]' : 'text-muted hover:text-ink',
             )}
           >
-            <span aria-hidden>{tab.emoji}</span> {tab.label}
+            {tab.label}
           </button>
         ))}
       </div>
@@ -149,7 +149,7 @@ export function RecipeForm({ recipe, onClose, onSave }: RecipeFormProps) {
               </Button>
               <span className="text-xs text-muted" role="status">
                 {preview === 'failed' && 'TikTok hat keine Vorschau geliefert – einfach selbst ausfüllen.'}
-                {preview === 'done' && 'Vorschau übernommen ✨'}
+                {preview === 'done' && 'Vorschau übernommen'}
                 {preview === 'idle' && 'Fragt einmalig bei TikTok nach.'}
               </span>
             </div>
@@ -186,20 +186,20 @@ export function RecipeForm({ recipe, onClose, onSave }: RecipeFormProps) {
       />
 
       <div className="grid gap-2 sm:grid-cols-2">
-        <SwitchField label="🌱 Vegetarisch" checked={draft.vegetarian} onChange={(v) => set('vegetarian', v)} />
-        <SwitchField label="💖 Favorit" checked={draft.favorite} onChange={(v) => set('favorite', v)} />
+        <SwitchField label="Vegetarisch" checked={draft.vegetarian} onChange={(v) => set('vegetarian', v)} />
+        <SwitchField label="Favorit" checked={draft.favorite} onChange={(v) => set('favorite', v)} />
       </div>
 
       {social ? (
-        <details className="rounded-3xl border border-line p-4 [&[open]>summary]:mb-4">
-          <summary className="cursor-pointer font-bold">Zutaten & Zubereitung ergänzen (optional)</summary>
+        <details className="rounded-2xl border border-line p-4 [&[open]>summary]:mb-4">
+          <summary className="cursor-pointer font-medium">Zutaten & Zubereitung ergänzen (optional)</summary>
           <div className="flex flex-col gap-4">{details}</div>
         </details>
       ) : (
         details
       )}
 
-      <TextAreaField label="Notizen" value={draft.notes} onChange={(v) => set('notes', v)} placeholder="Nächstes Mal mehr Knoblauch 🧄" />
+      <TextAreaField label="Notizen" value={draft.notes} onChange={(v) => set('notes', v)} placeholder="Nächstes Mal mehr Knoblauch" />
       <TextField
         label="Quelle"
         value={draft.source}

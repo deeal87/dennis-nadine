@@ -35,7 +35,7 @@ describe('Top 3 ranking', () => {
   });
 
   it('labels places with medals, then numbers', () => {
-    expect([0, 1, 2, 3, 9].map(placeLabel)).toEqual(['🥇', '🥈', '🥉', '4.', '10.']);
+    expect([0, 1, 2, 3, 9].map(placeLabel)).toEqual(['1', '2', '3', '4', '10']);
   });
 });
 

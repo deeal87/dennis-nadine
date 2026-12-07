@@ -27,7 +27,7 @@ export function useUpdateCheck(): void {
           notified.current = true;
           toast({
             tone: 'info',
-            message: 'Es gibt eine neue Version unserer Welt ✨',
+            message: 'Es gibt eine neue Version unserer Welt',
             action: { label: 'Neu laden', onClick: () => window.location.reload() },
             duration: 60_000,
           });

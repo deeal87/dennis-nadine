@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Plus } from 'lucide-react';
+import { ArrowUpRight, Dices, Plus } from 'lucide-react';
 import type { DatePlace } from '@/types/models';
 import { DATE_CATEGORIES } from '@/types/models';
 import { dateRepository } from '@/data/repositories';
@@ -84,19 +84,20 @@ export default function DatesPage() {
       <button
         type="button"
         onClick={() => setRouletteOpen(true)}
-        className="card group mb-6 flex w-full items-center gap-4 overflow-hidden bg-gradient-to-r from-rose-soft via-violet-soft to-peach-soft p-5 text-left transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]"
+        className="group mb-8 flex w-full items-center gap-4 rounded-2xl bg-ink p-5 text-left text-bg transition hover:opacity-92"
       >
-        <span className="text-5xl transition group-hover:rotate-12" aria-hidden>
-          🎲
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-bg/10">
+          <Dices className="size-5" strokeWidth={1.75} aria-hidden />
         </span>
-        <span>
-          <span className="block font-display text-2xl font-semibold">Überrasche uns ❤️</span>
-          <span className="block text-sm text-muted">Das Date-Roulette sucht euer nächstes Abenteuer aus.</span>
+        <span className="flex-1">
+          <span className="block text-[15px] font-semibold">Date-Roulette</span>
+          <span className="block text-[13px] text-bg/65">Aus euren Ideen auslosen oder etwas völlig Neues in eurer Nähe entdecken.</span>
         </span>
+        <ArrowUpRight className="size-5 opacity-50 transition group-hover:opacity-100" aria-hidden />
       </button>
 
       <div className="flex flex-col gap-4">
-        <div role="group" aria-label="Date-Historie" className="grid grid-cols-2 gap-2 rounded-3xl bg-surface-2 p-1.5 sm:inline-grid sm:self-start">
+        <div role="group" aria-label="Date-Historie" className="grid grid-cols-2 gap-2 rounded-2xl bg-surface-2 p-1.5 sm:inline-grid sm:self-start">
           {STATUS_TABS.map((tab) => (
             <button
               key={tab.id}
@@ -104,12 +105,12 @@ export default function DatesPage() {
               aria-pressed={status === tab.id}
               onClick={() => setStatus(tab.id)}
               className={cn(
-                'min-h-11 rounded-2xl px-4 text-sm font-bold transition',
-                status === tab.id ? 'bg-surface text-rose shadow-[var(--shadow-soft)]' : 'text-muted hover:text-ink',
+                'min-h-9 rounded-lg px-4 text-[13px] font-medium transition',
+                status === tab.id ? 'bg-surface text-ink shadow-[var(--shadow-soft)]' : 'text-muted hover:text-ink',
               )}
             >
-              <span aria-hidden>{tab.emoji}</span> {tab.label}{' '}
-              <span className="text-xs opacity-70">({items.filter((p) => p.status === tab.id).length})</span>
+              {tab.label}{' '}
+              <span className="tabular-nums text-muted/70">{items.filter((p) => p.status === tab.id).length}</span>
             </button>
           ))}
         </div>
@@ -128,7 +129,7 @@ export default function DatesPage() {
           />
         ) : visible.length === 0 ? (
           <p className="py-10 text-center text-muted">
-            {status === 'todo' ? 'Keine offenen Ideen hier – Zeit für neue Pläne! 🌱' : 'Hier habt ihr noch nichts erlebt – noch nicht! ✨'}
+            {status === 'todo' ? 'Keine offenen Ideen hier – Zeit für neue Pläne!' : 'Hier habt ihr noch nichts erlebt – noch nicht!'}
           </p>
         ) : (
           <CardGrid>
@@ -157,12 +158,12 @@ export default function DatesPage() {
           badges={
             <>
               <Tag tone="violet">
-                {DATE_CATEGORY_META[selected.category].emoji} {DATE_CATEGORY_META[selected.category].label}
+                {DATE_CATEGORY_META[selected.category].label}
               </Tag>
-              {selected.status === 'done' ? <Tag tone="rose">❤️ Bereits erlebt</Tag> : <Tag tone="mint">🌱 Noch ausprobieren</Tag>}
+              {selected.status === 'done' ? <Tag tone="rose">Bereits erlebt</Tag> : <Tag tone="mint">Noch ausprobieren</Tag>}
               {selected.tags.map((tag) => (
                 <Tag key={tag}>
-                  {DATE_TAG_META[tag].emoji} {DATE_TAG_META[tag].label}
+                  {DATE_TAG_META[tag].label}
                 </Tag>
               ))}
             </>
@@ -172,7 +173,7 @@ export default function DatesPage() {
           onDelete={() => void remove(selected)}
           extraActions={
             <Button variant="soft" onClick={() => toggleStatus(selected)}>
-              {selected.status === 'done' ? '↩︎ Auf „Noch ausprobieren“' : '✓ Als erlebt markieren'}
+              {selected.status === 'done' ? '↩︎ Auf „Noch ausprobieren“' : 'Als erlebt markieren'}
             </Button>
           }
         >

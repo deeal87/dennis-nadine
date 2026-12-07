@@ -13,7 +13,7 @@ import { cn } from '@/lib/cn';
 import { Button, IconButton } from './Button';
 
 export const inputClass =
-  'w-full min-h-11 rounded-2xl border border-line bg-surface px-3.5 py-2 text-ink placeholder:text-muted/70 transition focus:border-violet focus:outline-none focus:ring-4 focus:ring-violet/15 aria-[invalid=true]:border-danger';
+  'w-full min-h-11 rounded-xl border border-line bg-surface px-3.5 py-2 text-[15px] text-ink placeholder:text-muted/70 transition focus:border-ink/40 focus:outline-none focus:ring-4 focus:ring-ink/5 aria-[invalid=true]:border-danger';
 
 interface FieldProps {
   label: string;
@@ -30,12 +30,12 @@ export function Field({ label, hint, error, className, children }: FieldProps) {
   const message = error ?? hint;
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
-      <label htmlFor={id} className="text-sm font-bold">
+      <label htmlFor={id} className="text-sm font-medium">
         {label}
       </label>
       {children({ id, 'aria-describedby': message ? messageId : undefined, 'aria-invalid': error ? true : undefined })}
       {message && (
-        <p id={messageId} className={cn('text-xs', error ? 'font-bold text-danger' : 'text-muted')}>
+        <p id={messageId} className={cn('text-xs', error ? 'font-medium text-danger' : 'text-muted')}>
           {message}
         </p>
       )}
@@ -135,7 +135,6 @@ export function SelectField<V extends string>({ label, hint, value, options, onC
         <select className={cn(inputClass, 'cursor-pointer')} value={value} onChange={(e) => onChange(e.target.value as V)} {...a11y} {...rest}>
           {options.map((option) => (
             <option key={option.value} value={option.value}>
-              {option.emoji ? `${option.emoji} ` : ''}
               {option.label}
             </option>
           ))}
@@ -163,7 +162,7 @@ export function ChipGroup<V extends string>({ label, options, value, onChange, s
   };
   return (
     <fieldset className={cn('flex flex-col gap-1.5', className)}>
-      <legend className="mb-1.5 text-sm font-bold">{label}</legend>
+      <legend className="mb-1.5 text-sm font-medium">{label}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((option) => {
           const active = value.includes(option.value);
@@ -174,11 +173,10 @@ export function ChipGroup<V extends string>({ label, options, value, onChange, s
               aria-pressed={active}
               onClick={() => toggle(option.value)}
               className={cn(
-                'inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3 text-sm font-bold transition',
-                active ? 'border-rose bg-rose-soft text-rose' : 'border-line bg-surface text-muted hover:text-ink',
+                'inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3 text-sm font-medium transition',
+                active ? 'border-ink bg-ink text-bg' : 'border-line bg-surface text-muted hover:border-ink/25 hover:text-ink',
               )}
             >
-              {option.emoji && <span aria-hidden>{option.emoji}</span>}
               {option.label}
             </button>
           );
@@ -197,15 +195,15 @@ interface SwitchFieldProps {
 
 export function SwitchField({ label, checked, onChange, description }: SwitchFieldProps) {
   return (
-    <label className="flex min-h-11 cursor-pointer items-center justify-between gap-4 rounded-2xl border border-line bg-surface px-3.5 py-2">
+    <label className="flex min-h-11 cursor-pointer items-center justify-between gap-4 rounded-xl border border-line bg-surface px-3.5 py-2">
       <span>
-        <span className="block text-sm font-bold">{label}</span>
+        <span className="block text-sm font-medium">{label}</span>
         {description && <span className="block text-xs text-muted">{description}</span>}
       </span>
       <input type="checkbox" role="switch" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       <span
         aria-hidden
-        className="relative h-7 w-12 shrink-0 rounded-full bg-line transition peer-checked:bg-rose peer-focus-visible:ring-4 peer-focus-visible:ring-violet/30 after:absolute after:left-1 after:top-1 after:size-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5"
+        className="relative h-7 w-12 shrink-0 rounded-full bg-line transition peer-checked:bg-rose peer-focus-visible:ring-4 peer-focus-visible:ring-ink/15 after:absolute after:left-1 after:top-1 after:size-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5"
       />
     </label>
   );
@@ -245,7 +243,7 @@ export function ListEditor({ label, items, onChange, placeholder, addLabel, numb
 
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="mb-1.5 text-sm font-bold">{label}</legend>
+      <legend className="mb-1.5 text-sm font-medium">{label}</legend>
       <ol ref={listRef} className="flex flex-col gap-2">
         {items.map((item, index) => {
           const common = {
@@ -258,8 +256,8 @@ export function ListEditor({ label, items, onChange, placeholder, addLabel, numb
             <li key={index} className="flex items-start gap-2">
               <span
                 className={cn(
-                  'mt-2 grid size-7 shrink-0 place-items-center rounded-full text-xs font-extrabold',
-                  numbered ? 'bg-rose-soft text-rose' : 'text-muted',
+                  'mt-2 grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold',
+                  numbered ? 'bg-surface-2 text-ink' : 'text-muted',
                 )}
                 aria-hidden
               >

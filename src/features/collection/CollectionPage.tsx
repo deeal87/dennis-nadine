@@ -71,7 +71,7 @@ export function CollectionPage<T extends CollectibleItem>({ config }: { config: 
   const toggleStatus = (item: T) => {
     const status: OwnershipStatus = item.status === 'owned' ? 'wishlist' : 'owned';
     void actions.patch(item.id, { status } as Partial<Draft<T>>).then((updated) => {
-      if (updated && status === 'owned') toast({ message: `🎉 ${item.name} ist jetzt in unserer Sammlung!` });
+      if (updated && status === 'owned') toast({ message: `${item.name} ist jetzt in unserer Sammlung!` });
     });
   };
   const remove = async (item: T) => {
@@ -80,7 +80,7 @@ export function CollectionPage<T extends CollectibleItem>({ config }: { config: 
   const addMany = async (drafts: Draft<T>[]): Promise<boolean> => {
     try {
       await config.repository.createMany(drafts);
-      toast({ message: `${drafts.length} ${drafts.length === 1 ? config.noun : config.nounPlural} hinzugefügt ✨` });
+      toast({ message: `${drafts.length} ${drafts.length === 1 ? config.noun : config.nounPlural} hinzugefügt` });
       return true;
     } catch {
       toast({ tone: 'error', message: 'Hinzufügen fehlgeschlagen.' });
@@ -89,9 +89,9 @@ export function CollectionPage<T extends CollectibleItem>({ config }: { config: 
   };
 
   const TABS: Array<{ id: Tab; label: string; count?: number }> = [
-    { id: 'collection', label: `${config.emoji} Sammlung`, count: items.filter((i) => i.status === 'owned').length },
-    { id: 'wishlist', label: '🎀 Wishlist Top 10', count: wishlist.ids.length },
-    { id: 'series', label: `📚 ${config.groupLabelPlural}` },
+    { id: 'collection', label: `Sammlung`, count: items.filter((i) => i.status === 'owned').length },
+    { id: 'wishlist', label: 'Wishlist Top 10', count: wishlist.ids.length },
+    { id: 'series', label: `${config.groupLabelPlural}` },
   ];
 
   return (
@@ -112,7 +112,7 @@ export function CollectionPage<T extends CollectibleItem>({ config }: { config: 
         }
       />
 
-      <div role="group" aria-label="Ansicht" className="mb-5 flex gap-2 overflow-x-auto rounded-3xl bg-surface-2 p-1.5 [scrollbar-width:none] sm:inline-flex">
+      <div role="group" aria-label="Ansicht" className="mb-5 flex gap-2 overflow-x-auto rounded-2xl bg-surface-2 p-1.5 [scrollbar-width:none] sm:inline-flex">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -120,8 +120,8 @@ export function CollectionPage<T extends CollectibleItem>({ config }: { config: 
             aria-pressed={tab === t.id}
             onClick={() => setTab(t.id)}
             className={cn(
-              'min-h-11 shrink-0 rounded-2xl px-4 text-sm font-bold transition',
-              tab === t.id ? 'bg-surface text-rose shadow-[var(--shadow-soft)]' : 'text-muted hover:text-ink',
+              'min-h-11 shrink-0 rounded-xl px-4 text-sm font-medium transition',
+              tab === t.id ? 'bg-surface text-ink shadow-[var(--shadow-soft)]' : 'text-muted hover:text-ink',
             )}
           >
             {t.label}
@@ -139,7 +139,7 @@ export function CollectionPage<T extends CollectibleItem>({ config }: { config: 
                 aria-label={`Nach ${config.groupLabel} filtern`}
                 value={group}
                 onChange={(e) => setGroup(e.target.value)}
-                className="min-h-10 cursor-pointer rounded-full border border-line bg-surface px-4 text-sm font-bold"
+                className="min-h-10 cursor-pointer rounded-full border border-line bg-surface px-4 text-sm font-medium"
               >
                 <option value="">Alle {config.groupLabelPlural}</option>
                 {groups.map((g) => (
@@ -167,7 +167,7 @@ export function CollectionPage<T extends CollectibleItem>({ config }: { config: 
               }
             />
           ) : visible.length === 0 ? (
-            <p className="py-10 text-center text-muted">Hier ist gerade nichts. ✨</p>
+            <p className="py-10 text-center text-muted">Hier ist gerade nichts.</p>
           ) : (
             <CardGrid className="min-[480px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
               {visible.map((item) => (
@@ -209,7 +209,7 @@ export function CollectionPage<T extends CollectibleItem>({ config }: { config: 
           {wishlistIds.length === 0 && (
             <p className="text-center text-sm text-muted">
               Markiert {config.nounPlural} als „Wunschliste“, um sie hier zu priorisieren.{' '}
-              <button type="button" className="font-bold text-rose underline-offset-2 hover:underline" onClick={() => openNew({ status: 'wishlist' })}>
+              <button type="button" className="font-medium text-rose underline-offset-2 hover:underline" onClick={() => openNew({ status: 'wishlist' })}>
                 Wunsch hinzufügen
               </button>
             </p>
@@ -234,8 +234,8 @@ export function CollectionPage<T extends CollectibleItem>({ config }: { config: 
           fallbackEmoji={config.emoji}
           badges={
             <>
-              {selected.status === 'wishlist' ? <Tag tone="peach">🎀 Wunschliste</Tag> : <Tag tone="mint">✅ Gesammelt</Tag>}
-              {selected.favorite && <Tag tone="rose">💖 Favorit</Tag>}
+              {selected.status === 'wishlist' ? <Tag tone="peach">Wunschliste</Tag> : <Tag tone="mint">Gesammelt</Tag>}
+              {selected.favorite && <Tag tone="rose">Favorit</Tag>}
               {wishlist.has(selected.id) && <Tag tone="gold">Wunsch Nr. {wishlist.ids.indexOf(selected.id) + 1}</Tag>}
             </>
           }
@@ -244,7 +244,7 @@ export function CollectionPage<T extends CollectibleItem>({ config }: { config: 
           onDelete={() => void remove(selected)}
           extraActions={
             <Button variant="soft" onClick={() => toggleStatus(selected)}>
-              {selected.status === 'wishlist' ? '✓ Haben wir!' : '🎀 Auf Wunschliste'}
+              {selected.status === 'wishlist' ? 'Haben wir!' : 'Auf Wunschliste'}
             </Button>
           }
         >

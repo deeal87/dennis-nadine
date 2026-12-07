@@ -34,7 +34,7 @@ export function ColumnChart({ buckets, title, unit }: ColumnChartProps) {
     <figure className="flex flex-col gap-3">
       <div className="flex gap-2">
         {/* Y axis */}
-        <div className="relative w-6 shrink-0 text-right text-[11px] font-bold tabular-nums text-muted" style={{ height: PLOT_HEIGHT }} aria-hidden>
+        <div className="relative w-6 shrink-0 text-right text-[11px] font-medium tabular-nums text-muted" style={{ height: PLOT_HEIGHT }} aria-hidden>
           {ticks.map((tick) => (
             <span key={tick} className="absolute right-0 -translate-y-1/2" style={{ top: `${(1 - tick / max) * 100}%` }}>
               {tick}
@@ -72,7 +72,7 @@ export function ColumnChart({ buckets, title, unit }: ColumnChartProps) {
                           style={{ height: `${height}%`, background: 'var(--chart-1)' }}
                         >
                           {index === peak && active === null && (
-                            <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-xs font-extrabold text-ink">{bucket.total}</span>
+                            <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-xs font-semibold text-ink">{bucket.total}</span>
                           )}
                         </span>
                       )}
@@ -86,13 +86,13 @@ export function ColumnChart({ buckets, title, unit }: ColumnChartProps) {
               <div
                 id={tooltipId}
                 role="tooltip"
-                className="pointer-events-none absolute top-0 z-10 w-max max-w-48 rounded-2xl border border-line bg-surface px-3 py-2 text-left shadow-[var(--shadow-lift)]"
+                className="pointer-events-none absolute top-0 z-10 w-max max-w-48 rounded-xl border border-line bg-surface px-3 py-2 text-left shadow-[var(--shadow-lift)]"
                 style={tooltipPosition(active, buckets.length)}
               >
-                <p className="text-lg font-extrabold leading-tight">
-                  {current.total} <span className="text-xs font-bold text-muted">{unit}</span>
+                <p className="text-lg font-semibold leading-tight">
+                  {current.total} <span className="text-xs font-medium text-muted">{unit}</span>
                 </p>
-                <p className="text-xs font-bold text-muted">{current.label}</p>
+                <p className="text-xs font-medium text-muted">{current.label}</p>
                 {current.parts.length > 0 && (
                   <ul className="mt-1.5 flex flex-col gap-0.5 border-t border-line pt-1.5 text-xs">
                     {current.parts.map((part) => (
@@ -108,7 +108,7 @@ export function ColumnChart({ buckets, title, unit }: ColumnChartProps) {
           </div>
 
           {/* X axis */}
-          <div className="mt-1.5 flex text-[11px] font-bold text-muted" aria-hidden>
+          <div className="mt-1.5 flex text-[11px] font-medium text-muted" aria-hidden>
             {buckets.map((bucket) => (
               <span key={bucket.key} className="flex-1 truncate text-center">
                 {bucket.short}
@@ -119,21 +119,21 @@ export function ColumnChart({ buckets, title, unit }: ColumnChartProps) {
       </div>
 
       <details className="text-sm">
-        <summary className="cursor-pointer font-bold text-muted hover:text-ink">Als Tabelle anzeigen</summary>
+        <summary className="cursor-pointer font-medium text-muted hover:text-ink">Als Tabelle anzeigen</summary>
         <table className="mt-2 w-full text-left">
           <caption className="sr-only">{title}</caption>
           <thead>
             <tr className="text-xs text-muted">
-              <th className="py-1 font-bold">Zeitraum</th>
-              <th className="py-1 text-right font-bold">{unit}</th>
-              <th className="py-1 pl-4 font-bold">Davon</th>
+              <th className="py-1 font-medium">Zeitraum</th>
+              <th className="py-1 text-right font-medium">{unit}</th>
+              <th className="py-1 pl-4 font-medium">Davon</th>
             </tr>
           </thead>
           <tbody>
             {buckets.map((bucket) => (
               <tr key={bucket.key} className="border-t border-line">
                 <td className="py-1.5">{bucket.label}</td>
-                <td className="py-1.5 text-right font-bold tabular-nums">{bucket.total}</td>
+                <td className="py-1.5 text-right font-medium tabular-nums">{bucket.total}</td>
                 <td className="py-1.5 pl-4 text-muted">{bucket.parts.map((p) => `${p.value} ${p.label}`).join(' · ') || '–'}</td>
               </tr>
             ))}

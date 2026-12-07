@@ -15,12 +15,12 @@ export function NavEntry({ item, onNavigate }: { item: NavItem; onNavigate?: () 
       onClick={onNavigate}
       className={({ isActive }) =>
         cn(
-          'group flex min-h-11 items-center gap-3 rounded-2xl px-3 font-bold transition',
-          isActive ? 'bg-rose-soft text-rose' : 'text-muted hover:bg-surface-2 hover:text-ink',
+          'group flex min-h-9 items-center gap-3 rounded-lg px-2.5 text-[14px] font-medium transition',
+          isActive ? 'bg-surface-2 text-ink' : 'text-muted hover:bg-surface-2/70 hover:text-ink',
         )
       }
     >
-      <Icon className="size-5 transition group-hover:scale-110" aria-hidden />
+      <Icon className="size-[18px] shrink-0" strokeWidth={1.75} aria-hidden />
       {item.label}
     </NavLink>
   );
@@ -28,23 +28,23 @@ export function NavEntry({ item, onNavigate }: { item: NavItem; onNavigate?: () 
 
 export function Sidebar({ onSearch }: { onSearch: () => void }) {
   return (
-    <aside className="glass sticky top-0 hidden h-dvh w-72 shrink-0 flex-col gap-4 border-y-0 border-l-0 p-4 lg:flex">
-      <div className="px-2 pt-2">
+    <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-5 border-r border-line bg-bg px-3 py-5 lg:flex">
+      <div className="px-2">
         <Logo />
       </div>
       <button
         type="button"
         onClick={onSearch}
-        className="flex min-h-11 items-center gap-3 rounded-2xl border border-line bg-surface px-3 text-muted transition hover:border-violet/40 hover:text-ink"
+        className="mx-0.5 flex min-h-9 items-center gap-2.5 rounded-lg border border-line bg-surface px-2.5 text-muted transition hover:border-ink/25 hover:text-ink"
       >
         <Search className="size-4" aria-hidden />
-        <span className="flex-1 text-left text-sm font-semibold">Suchen …</span>
-        <kbd className="rounded-md bg-surface-2 px-1.5 text-xs font-bold">Strg K</kbd>
+        <span className="flex-1 text-left text-[13px]">Suchen …</span>
+        <kbd className="rounded border border-line px-1.5 text-[11px] text-muted">Strg K</kbd>
       </button>
       <nav aria-label="Hauptnavigation" className="-mx-1 flex-1 overflow-y-auto px-1">
         {NAV_GROUPS.map((group, index) => (
-          <div key={index} className="mb-3">
-            {group.label && <p className="mb-1 px-3 text-xs font-extrabold uppercase tracking-wider text-muted/80">{group.label}</p>}
+          <div key={index} className="mb-5">
+            {group.label && <p className="mb-1.5 px-2.5 text-xs font-medium text-muted/80">{group.label}</p>}
             <ul className="flex flex-col gap-0.5">
               {group.items.map((item) => (
                 <li key={item.to}>
@@ -55,7 +55,7 @@ export function Sidebar({ onSearch }: { onSearch: () => void }) {
           </div>
         ))}
       </nav>
-      <div className="flex flex-col gap-3 border-t border-line pt-3">
+      <div className="flex flex-col gap-3 border-t border-line pt-4">
         <NavEntry item={NAV_SETTINGS} />
         <div className="flex flex-wrap items-center justify-between gap-2">
           <SyncChip />

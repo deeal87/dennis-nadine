@@ -44,7 +44,7 @@ export function BucketForm({ item, onClose, onSave }: BucketFormProps) {
         <SelectField label="Priorität" value={draft.priority} options={PRIORITY_OPTIONS} onChange={(v) => set('priority', v)} />
         <TextField label={draft.done ? 'Erledigt am' : 'Wunschdatum'} type="date" value={draft.date} onChange={(v) => set('date', v)} />
       </FormGrid>
-      <SwitchField label="✅ Erledigt" checked={draft.done} onChange={(v) => set('done', v)} />
+      <SwitchField label="Erledigt" checked={draft.done} onChange={(v) => set('done', v)} />
     </FormModal>
   );
 }

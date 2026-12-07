@@ -49,7 +49,7 @@ export default function SettingsPage() {
 
         <section className="card flex flex-col gap-3 p-5 sm:p-6" aria-labelledby="theme-title">
           <h2 id="theme-title" className="text-xl font-semibold">
-            🌗 Farbschema
+            Farbschema
           </h2>
           <p className="text-sm text-muted">Hell für sonnige Tage, Dunkel für Anime-Nächte unter Sternen – oder einfach wie euer Gerät.</p>
           <ThemeSwitcher showLabels />
@@ -68,7 +68,7 @@ export default function SettingsPage() {
           {storage.supported && (
             <div className="flex flex-wrap items-center gap-3 text-sm">
               {storage.persisted ? (
-                <span className="font-bold text-mint">✓ Speicher ist dauerhaft geschützt</span>
+                <span className="font-medium text-mint">Speicher ist dauerhaft geschützt</span>
               ) : (
                 <Button size="sm" variant="soft" onClick={() => void storage.request()}>
                   Speicher dauerhaft schützen
@@ -81,7 +81,7 @@ export default function SettingsPage() {
 
         <section className="card flex flex-col gap-3 p-5 sm:p-6 lg:col-span-2" aria-labelledby="images-title">
           <h2 id="images-title" className="text-xl font-semibold">
-            🖼️ Bilder
+            Bilder
           </h2>
           <p className="text-sm text-muted">
             Anime-Cover kommen von MyAnimeList/AniList, Orte und Gerichte von Wikipedia, Wikimedia Commons und TheMealDB, LEGO-Sets über die
@@ -101,14 +101,14 @@ export default function SettingsPage() {
 
         <section className="card flex flex-col gap-3 p-5 sm:p-6 lg:col-span-2" aria-labelledby="stats-title">
           <h2 id="stats-title" className="text-xl font-semibold">
-            📦 Gespeicherte Daten
+            Gespeicherte Daten
           </h2>
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {STORE_NAMES.filter((s) => s !== 'settings').map((store) => (
               <CountRow key={store} store={store} />
             ))}
           </ul>
-          <p className="pt-2 text-center text-xs text-muted">Psst … in dieser kleinen Welt verstecken sich ein paar Überraschungen. ✨</p>
+          <p className="pt-2 text-center text-xs text-muted">Psst … in dieser kleinen Welt verstecken sich ein paar Überraschungen.</p>
         </section>
       </div>
     </>

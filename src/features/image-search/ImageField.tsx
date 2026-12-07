@@ -69,12 +69,12 @@ export function ImageField({ label, value, onChange, error, search, fallbackEmoj
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-sm font-bold">
+      <label htmlFor={id} className="text-sm font-medium">
         {label}
       </label>
       <div className="flex gap-3">
         <div className="relative w-24 shrink-0 sm:w-28">
-          <SmartImage src={value || undefined} alt={label} aspect="aspect-[3/4]" fallbackEmoji={fallbackEmoji} className="rounded-2xl border border-line" />
+          <SmartImage src={value || undefined} alt={label} aspect="aspect-[3/4]" fallbackEmoji={fallbackEmoji} className="rounded-xl border border-line" />
           {value && (
             <IconButton icon={X} label="Bild entfernen" onClick={() => onChange('')} className="absolute -right-2 -top-2 !size-9 bg-surface shadow-[var(--shadow-soft)]" />
           )}
@@ -86,7 +86,7 @@ export function ImageField({ label, value, onChange, error, search, fallbackEmoj
             inputMode="url"
             className={inputClass}
             value={isPhoto ? '' : value}
-            placeholder={isPhoto ? '📷 Eigenes Foto gespeichert' : 'https://… oder Foto / Suche nutzen'}
+            placeholder={isPhoto ? 'Eigenes Foto gespeichert' : 'https://… oder Foto / Suche nutzen'}
             onChange={(e) => onChange(e.target.value)}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? `${id}-error` : undefined}
@@ -102,7 +102,7 @@ export function ImageField({ label, value, onChange, error, search, fallbackEmoj
             )}
           </div>
           {error && (
-            <p id={`${id}-error`} className="text-xs font-bold text-danger">
+            <p id={`${id}-error`} className="text-xs font-medium text-danger">
               {error}
             </p>
           )}
@@ -111,8 +111,8 @@ export function ImageField({ label, value, onChange, error, search, fallbackEmoj
       <input ref={fileInput} type="file" accept="image/*" className="sr-only" tabIndex={-1} aria-hidden onChange={(e) => void upload(e.target.files?.[0])} />
 
       {showSuggestions && (
-        <div className="rounded-2xl bg-surface-2/70 p-2.5">
-          <p className="mb-2 text-xs font-bold text-muted">✨ Passendes Bild? Einfach antippen</p>
+        <div className="rounded-xl bg-surface-2/70 p-2.5">
+          <p className="mb-2 text-xs font-medium text-muted">Passendes Bild? Einfach antippen</p>
           <CandidateGrid compact candidates={suggestions.results} loading={suggestions.status === 'loading'} onPick={pick} />
         </div>
       )}

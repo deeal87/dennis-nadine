@@ -20,7 +20,7 @@ export function PlatformBadge({ url }: { url?: string }) {
   const platform = detectPlatform(url);
   if (!platform) return null;
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-ink/80 px-2 py-0.5 text-xs font-bold text-bg backdrop-blur">
+    <span className="inline-flex items-center gap-1 rounded-full bg-ink/80 px-2 py-0.5 text-xs font-medium text-bg backdrop-blur">
       <span aria-hidden>{PLATFORM_STYLE[platform].emoji}</span>
       {PLATFORM_LABELS[platform]}
     </span>
@@ -56,7 +56,7 @@ export function MediaPreview({ url, title, description, date, thumbnailUrl, allo
   const label = PLATFORM_LABELS[platform];
 
   return (
-    <div className={cn('overflow-hidden rounded-3xl border border-line bg-surface', className)}>
+    <div className={cn('overflow-hidden rounded-2xl border border-line bg-surface', className)}>
       {showEmbed && embedUrl ? (
         <div className={cn('relative w-full bg-black', platform === 'youtube' ? 'aspect-video' : 'aspect-[9/16] max-h-[70dvh] mx-auto')}>
           <iframe
@@ -80,16 +80,16 @@ export function MediaPreview({ url, title, description, date, thumbnailUrl, allo
                 <span className="text-5xl" aria-hidden>
                   {style.emoji}
                 </span>
-                <p className="mt-2 font-display text-lg font-semibold">{label}</p>
+                <p className="mt-2 text-lg font-semibold">{label}</p>
               </div>
             </div>
           }
         />
       )}
       <div className="space-y-2 p-4">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-muted">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted">
           <span>
-            {style.emoji} {label}
+            {label}
           </span>
           <span aria-hidden>·</span>
           <span className="truncate">{hostnameOf(safeUrl)}</span>
@@ -100,7 +100,7 @@ export function MediaPreview({ url, title, description, date, thumbnailUrl, allo
             </>
           )}
         </div>
-        {title && <p className="font-bold leading-snug">{title}</p>}
+        {title && <p className="font-medium leading-snug">{title}</p>}
         {description && <p className="line-clamp-3 text-sm text-muted">{description}</p>}
         <div className="flex flex-wrap gap-2 pt-1">
           <a href={safeUrl} target="_blank" rel="noopener noreferrer" className={buttonClasses('primary', 'sm')}>

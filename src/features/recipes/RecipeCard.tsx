@@ -25,19 +25,17 @@ export function RecipeCard({ recipe, onOpen, onEdit, onDelete, onToggleFavorite 
       badges={
         <>
           {recipe.kind === 'social' && <PlatformBadge url={recipe.socialUrl} />}
-          {recipe.vegetarian && <Tag tone="mint">🌱 Veggie</Tag>}
+          {recipe.vegetarian && <Tag tone="mint">Veggie</Tag>}
         </>
       }
       corner={
-        <CornerToggle active={recipe.favorite} label={recipe.favorite ? 'Aus Favoriten entfernen' : 'Als Favorit markieren'} onClick={onToggleFavorite}>
-          💖
-        </CornerToggle>
+        <CornerToggle active={recipe.favorite} label={recipe.favorite ? 'Aus Favoriten entfernen' : 'Als Favorit markieren'} onClick={onToggleFavorite} />
       }
       footer={<EditDeleteActions label={recipe.title} onEdit={onEdit} onDelete={onDelete} />}
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span>
-          {category.emoji} {category.label}
+          {category.label}
         </span>
         {recipe.prepMinutes !== undefined && (
           <span className="inline-flex items-center gap-1">

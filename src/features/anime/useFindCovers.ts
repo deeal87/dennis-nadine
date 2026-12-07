@@ -33,7 +33,7 @@ export function useFindCovers() {
       setProgress(null);
       toast(
         found > 0
-          ? { message: `✨ ${found} von ${missing.length} Covern gefunden – falsches Bild? Einfach beim Anime ändern.` }
+          ? { message: `${found} von ${missing.length} Covern gefunden – falsches Bild? Einfach beim Anime ändern.` }
           : { tone: 'info', message: 'Keine Cover gefunden – vielleicht gerade offline?' },
       );
     },

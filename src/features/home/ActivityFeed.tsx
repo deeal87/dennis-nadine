@@ -67,33 +67,33 @@ export function ActivityFeed() {
   if (entries.length === 0) return null;
 
   return (
-    <section className="card flex flex-col gap-3 p-5 sm:p-6" aria-labelledby="activity-title">
-      <h2 id="activity-title" className="text-xl font-semibold">
-        🔔 Zuletzt bei euch
+    <section className="flex flex-col gap-3 rounded-2xl border border-line p-5" aria-labelledby="activity-title">
+      <h2 id="activity-title" className="text-[15px] font-semibold">
+        Zuletzt bei euch
       </h2>
-      <ul className="flex flex-col gap-1">
+      <ul className="-mx-2 flex flex-col">
         {entries.map(({ key, store, label, href, entity }) => {
           const person = entity.updatedBy!;
           const isNew = entity.createdAt === entity.updatedAt;
           return (
             <li key={key}>
-              <Link to={href} className="flex min-h-12 items-center gap-3 rounded-2xl px-2 py-1.5 transition hover:bg-surface-2">
+              <Link to={href} className="flex min-h-12 items-center gap-3 rounded-lg px-2 py-1.5 transition hover:bg-surface-2">
                 <span
                   className={cn(
-                    'grid size-9 shrink-0 place-items-center rounded-full text-sm font-extrabold text-white',
-                    person === 'dennis' ? 'bg-violet' : 'bg-rose',
+                    'grid size-8 shrink-0 place-items-center rounded-full text-xs font-semibold text-white',
+                    person === 'dennis' ? 'bg-[var(--chart-dennis)]' : 'bg-[var(--chart-nadine)]',
                   )}
                   aria-hidden
                 >
                   {COUPLE[person].name[0]}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-bold">{label}</span>
+                  <span className="block truncate text-[15px] font-medium">{label}</span>
                   <span className="block truncate text-xs text-muted">
                     {COUPLE[person].nickname} hat {isNew ? 'neu angelegt' : 'bearbeitet'} · {STORE_LABELS[store]}
                   </span>
                 </span>
-                <time dateTime={entity.updatedAt} className="shrink-0 text-xs font-bold text-muted">
+                <time dateTime={entity.updatedAt} className="shrink-0 text-xs text-muted">
                   {relativeTime(entity.updatedAt)}
                 </time>
               </Link>

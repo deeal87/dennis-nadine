@@ -73,7 +73,7 @@ export default function MemoriesPage() {
             }
           />
         ) : visible.length === 0 ? (
-          <p className="py-10 text-center text-muted">In dieser Kategorie gibt es noch keine Erinnerung. 💭</p>
+          <p className="py-10 text-center text-muted">In dieser Kategorie gibt es noch keine Erinnerung.</p>
         ) : (
           <ul className="columns-1 gap-4 min-[480px]:columns-2 lg:columns-3">
             {visible.map((memory) => {
@@ -89,14 +89,14 @@ export default function MemoriesPage() {
                     badges={
                       <>
                         <Tag tone="rose">
-                          {category.emoji} {category.label}
+                          {category.label}
                         </Tag>
                         <PlatformBadge url={memory.instagramUrl ?? memory.tiktokUrl} />
                       </>
                     }
                     footer={
                       <>
-                        {memory.date && <span className="text-sm font-bold text-muted">{formatDate(memory.date)}</span>}
+                        {memory.date && <span className="text-sm font-medium text-muted">{formatDate(memory.date)}</span>}
                         <EditDeleteActions label={memory.title} onEdit={() => editor.openEdit(memory)} onDelete={() => void remove(memory)} />
                       </>
                     }
@@ -120,7 +120,7 @@ export default function MemoriesPage() {
           fallbackEmoji={MEMORY_CATEGORY_META[selected.category].emoji}
           badges={
             <Tag tone="rose">
-              {MEMORY_CATEGORY_META[selected.category].emoji} {MEMORY_CATEGORY_META[selected.category].label}
+              {MEMORY_CATEGORY_META[selected.category].label}
             </Tag>
           }
           subtitle={formatDate(selected.date, true)}

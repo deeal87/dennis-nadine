@@ -20,7 +20,7 @@ export function useEntityActions<T extends BaseEntity>(repository: Repository<T>
     async (draft: Draft<T>, id?: string): Promise<T | null> => {
       try {
         const entity = id ? await repository.update(id, draft) : await repository.create(draft);
-        toast({ message: id ? `${noun} gespeichert` : `${noun} hinzugefügt ✨` });
+        toast({ message: id ? `${noun} gespeichert` : `${noun} hinzugefügt` });
         return entity;
       } catch (error) {
         toast({ tone: 'error', message: `Speichern fehlgeschlagen: ${message(error)}` });
@@ -57,7 +57,7 @@ export function useEntityActions<T extends BaseEntity>(repository: Repository<T>
             label: 'Rückgängig',
             onClick: () =>
               void repository.restore(entity).then(
-                () => toast({ tone: 'info', message: `„${name}“ ist wieder da 💖` }),
+                () => toast({ tone: 'info', message: `„${name}“ ist wieder da` }),
                 (error: unknown) => toast({ tone: 'error', message: message(error) }),
               ),
           },

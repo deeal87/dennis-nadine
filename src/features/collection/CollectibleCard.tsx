@@ -22,16 +22,14 @@ export function CollectibleCard<T extends CollectibleItem>({ config, item, onOpe
       image={item.imageUrl}
       fallbackEmoji={config.emoji}
       aspect="aspect-square"
-      badges={wish ? <Tag tone="peach">🎀 Wunschliste</Tag> : <Tag tone="mint">✅ Gesammelt</Tag>}
+      badges={wish ? <Tag tone="peach">Wunschliste</Tag> : <Tag tone="mint">Gesammelt</Tag>}
       corner={
-        <CornerToggle active={item.favorite} label={item.favorite ? 'Aus Favoriten entfernen' : 'Als Favorit markieren'} onClick={onToggleFavorite}>
-          💖
-        </CornerToggle>
+        <CornerToggle active={item.favorite} label={item.favorite ? 'Aus Favoriten entfernen' : 'Als Favorit markieren'} onClick={onToggleFavorite} />
       }
       footer={
         <>
           <Button size="sm" variant={wish ? 'soft' : 'ghost'} onClick={onToggleStatus}>
-            {wish ? '✓ Haben wir!' : '🎀 Auf Wunschliste'}
+            {wish ? 'Haben wir!' : 'Auf Wunschliste'}
           </Button>
           <EditDeleteActions label={item.name} onEdit={onEdit} onDelete={onDelete} />
         </>

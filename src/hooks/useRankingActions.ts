@@ -23,7 +23,7 @@ export function useRankingActions(id: RankingId, existingIds: readonly string[])
     (itemId: string, position?: number) => {
       const result = addToRanking(ids, itemId, limit, position);
       if (!result.ok) {
-        toast({ tone: 'info', message: result.reason === 'full' ? `Alle ${limit} Plätze sind belegt – erst einen Platz freimachen.` : 'Ist schon dabei 💫' });
+        toast({ tone: 'info', message: result.reason === 'full' ? `Alle ${limit} Plätze sind belegt – erst einen Platz freimachen.` : 'Ist schon dabei' });
         return false;
       }
       void persist(result.ids);

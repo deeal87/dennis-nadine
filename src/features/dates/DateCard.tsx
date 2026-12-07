@@ -27,15 +27,15 @@ export function DateCard({ place, onOpen, onEdit, onDelete, onToggleStatus }: Da
       badges={
         <>
           <Tag tone="violet">
-            {category.emoji} {category.label}
+            {category.label}
           </Tag>
-          {done ? <Tag tone="rose">❤️ Erlebt</Tag> : <Tag tone="mint">🌱 Neu</Tag>}
+          {done ? <Tag tone="rose">Erlebt</Tag> : <Tag tone="mint">Neu</Tag>}
         </>
       }
       footer={
         <>
           <Button size="sm" variant={done ? 'secondary' : 'soft'} onClick={onToggleStatus}>
-            {done ? '↩︎ Nochmal ausprobieren' : '✓ Erlebt!'}
+            {done ? '↩︎ Nochmal ausprobieren' : 'Erlebt!'}
           </Button>
           <EditDeleteActions label={place.name} onEdit={onEdit} onDelete={onDelete} />
         </>
@@ -48,7 +48,7 @@ export function DateCard({ place, onOpen, onEdit, onDelete, onToggleStatus }: Da
             <span className="truncate">{place.city ?? place.address}</span>
           </span>
         )}
-        {place.priceRange && <span className="font-bold">{PRICE_LABELS[place.priceRange]}</span>}
+        {place.priceRange && <span className="font-medium">{PRICE_LABELS[place.priceRange]}</span>}
         {place.date && <span>{formatDate(place.date)}</span>}
       </div>
       <RatingsSummary ratings={place} />

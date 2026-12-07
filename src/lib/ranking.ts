@@ -39,8 +39,7 @@ export function resolveRanking<T extends { id: string }>(ids: readonly string[],
   });
 }
 
-export const MEDALS = ['🥇', '🥈', '🥉'] as const;
-
+/** Place number as shown on the boards (1, 2, 3 …). */
 export function placeLabel(index: number): string {
-  return MEDALS[index] ?? `${index + 1}.`;
+  return String(index + 1);
 }

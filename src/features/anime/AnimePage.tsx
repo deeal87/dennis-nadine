@@ -116,7 +116,7 @@ export default function AnimePage() {
               }
             />
           ) : visible.length === 0 ? (
-            <p className="py-10 text-center text-muted">In dieser Kategorie ist gerade nichts. 🌙</p>
+            <p className="py-10 text-center text-muted">In dieser Kategorie ist gerade nichts.</p>
           ) : (
             <CardGrid className="xl:grid-cols-4">
               {visible.map((anime) => (
@@ -146,7 +146,7 @@ export default function AnimePage() {
           fallbackEmoji="🎬"
           badges={
             <Tag tone={ANIME_STATUS_META[selected.status].tone}>
-              {ANIME_STATUS_META[selected.status].emoji} {ANIME_STATUS_META[selected.status].label}
+              {ANIME_STATUS_META[selected.status].label}
             </Tag>
           }
           subtitle={normalizeGenres(selected.genres).join(' · ')}

@@ -57,7 +57,7 @@ export default function RecipesPage() {
             }
           />
         ) : visible.length === 0 ? (
-          <p className="py-10 text-center text-muted">Hier passt gerade kein Rezept. 🥢</p>
+          <p className="py-10 text-center text-muted">Hier passt gerade kein Rezept.</p>
         ) : (
           <CardGrid>
             {visible.map((recipe) => (

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Pencil, Trash2 } from 'lucide-react';
+import { Heart, Pencil, Trash2 } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { SmartImage } from '../ui/SmartImage';
 import { IconButton } from '../ui/Button';
@@ -28,31 +28,31 @@ export function MediaCard({ title, onOpen, image, fallbackEmoji, aspect, badges,
   return (
     <article
       className={cn(
-        'card group relative flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] focus-within:shadow-[var(--shadow-lift)]',
+        'group relative flex h-full flex-col gap-3',
         muted && 'opacity-75',
         className,
       )}
     >
-      <div className="relative">
-        <SmartImage src={image} alt={title} aspect={aspect} fallbackEmoji={fallbackEmoji} className="transition duration-500 group-hover:scale-[1.03]" />
+      <div className="relative overflow-hidden rounded-xl bg-surface-2">
+        <SmartImage src={image} alt={title} aspect={aspect} fallbackEmoji={fallbackEmoji} className="transition duration-500 ease-out group-hover:scale-[1.02]" />
         {badges && <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">{badges}</div>}
         {corner && <div className="absolute right-2 top-2 z-10">{corner}</div>}
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <h3 className="text-lg font-semibold leading-snug">
+      <div className="flex flex-1 flex-col gap-1.5 px-0.5">
+        <h3 className="text-[15px] font-semibold leading-snug">
           <button type="button" onClick={onOpen} className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
             {title}
           </button>
         </h3>
-        {children && <div className="flex flex-col gap-2 text-sm text-muted">{children}</div>}
-        {footer && <div className="relative z-10 mt-auto flex flex-wrap items-center gap-2 pt-2">{footer}</div>}
+        {children && <div className="flex flex-col gap-1.5 text-[13px] text-muted">{children}</div>}
+        {footer && <div className="relative z-10 -ml-1 mt-auto flex flex-wrap items-center gap-1 pt-1">{footer}</div>}
       </div>
     </article>
   );
 }
 
 /** Round overlay button for use in `corner`. */
-export function CornerToggle({ active, label, onClick, children }: { active: boolean; label: string; onClick: () => void; children: ReactNode }) {
+export function CornerToggle({ active, label, onClick }: { active: boolean; label: string; onClick: () => void }) {
   return (
     <button
       type="button"
@@ -61,11 +61,11 @@ export function CornerToggle({ active, label, onClick, children }: { active: boo
       title={label}
       onClick={onClick}
       className={cn(
-        'grid size-11 place-items-center rounded-full text-lg shadow-[var(--shadow-soft)] backdrop-blur transition hover:scale-110 active:scale-95',
-        active ? 'bg-surface' : 'bg-surface/70 grayscale',
+        'grid size-9 place-items-center rounded-full bg-surface/90 shadow-[var(--shadow-soft)] backdrop-blur transition hover:scale-105 active:scale-95',
+        active ? 'text-rose' : 'text-ink/60 hover:text-ink',
       )}
     >
-      {children}
+      <Heart className={cn('size-4', active && 'fill-current')} aria-hidden />
     </button>
   );
 }
@@ -73,13 +73,13 @@ export function CornerToggle({ active, label, onClick, children }: { active: boo
 export function EditDeleteActions({ label, onEdit, onDelete }: { label: string; onEdit: () => void; onDelete: () => void }) {
   return (
     <div className="ml-auto flex">
-      <IconButton icon={Pencil} label={`${label} bearbeiten`} onClick={onEdit} />
-      <IconButton icon={Trash2} label={`${label} löschen`} onClick={onDelete} className="hover:!bg-danger-soft hover:!text-danger" />
+      <IconButton icon={Pencil} label={`${label} bearbeiten`} onClick={onEdit} className="size-8 [&_svg]:size-4" />
+      <IconButton icon={Trash2} label={`${label} löschen`} onClick={onDelete} className="size-8 hover:!bg-danger-soft hover:!text-danger [&_svg]:size-4" />
     </div>
   );
 }
 
 /** Responsive card grid used by all collection pages. */
 export function CardGrid({ children, className }: { children: ReactNode; className?: string }) {
-  return <ul className={cn('grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3', className)}>{children}</ul>;
+  return <ul className={cn('grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-3 xl:grid-cols-4', className)}>{children}</ul>;
 }

@@ -50,10 +50,10 @@ export function RankingBoard<T extends { id: string }>({
   const freeSlots = Math.max(0, limit - items.length);
 
   return (
-    <section className="card pattern-waves relative overflow-hidden p-4 sm:p-6" aria-label={title}>
+    <section className="rounded-2xl border border-line p-4 sm:p-5" aria-label={title}>
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-xl font-semibold sm:text-2xl">{title}</h2>
+          <h2 className="text-lg font-semibold">{title}</h2>
           {subtitle && <p className="text-sm text-muted">{subtitle}</p>}
         </div>
         {freeSlots > 0 && candidates.length > 0 && (
@@ -63,7 +63,7 @@ export function RankingBoard<T extends { id: string }>({
             value=""
             onChange={(event) => event.target.value && onAdd(event.target.value)}
           >
-            <option value="">＋ Platz belegen …</option>
+            <option value="">Platz belegen …</option>
             {candidates.map((candidate) => (
               <option key={candidate.id} value={candidate.id}>
                 {getLabel(candidate)}
@@ -73,7 +73,7 @@ export function RankingBoard<T extends { id: string }>({
         )}
       </div>
 
-      {items.length === 0 && <p className="mb-3 text-center font-display text-lg text-muted">✨ {emptyText}</p>}
+      {items.length === 0 && <p className="mb-1 text-sm text-muted">{emptyText}</p>}
 
       <SortableList
         items={items}
@@ -84,9 +84,9 @@ export function RankingBoard<T extends { id: string }>({
         renderItem={(item, index, handle, dragging) => (
           <div
             className={cn(
-              'flex h-full items-center gap-3 rounded-3xl border border-line bg-surface p-2 pr-1 transition',
+              'flex h-full items-center gap-3 rounded-2xl border border-line bg-surface p-2 pr-1 transition',
               podium && 'sm:flex-col sm:items-stretch sm:p-3',
-              dragging ? 'shadow-[var(--shadow-lift)] ring-2 ring-rose' : 'shadow-[var(--shadow-soft)]',
+              dragging ? 'shadow-[var(--shadow-lift)] ring-2 ring-ink/20' : '',
             )}
           >
             <div className={cn('relative shrink-0', podium ? 'w-20 sm:w-full' : 'w-14')}>
@@ -95,19 +95,19 @@ export function RankingBoard<T extends { id: string }>({
                 alt={getLabel(item)}
                 aspect={podium ? 'aspect-square sm:aspect-[4/3]' : 'aspect-square'}
                 fallbackEmoji={fallbackEmoji}
-                className="rounded-2xl"
+                className="rounded-xl"
               />
-              <span className="absolute -left-1 -top-1 grid size-8 place-items-center rounded-full bg-surface text-lg font-extrabold shadow-[var(--shadow-soft)]">
+              <span className="absolute -left-1 -top-1 grid size-7 place-items-center rounded-full bg-ink text-xs font-semibold text-bg">
                 {placeLabel(index)}
               </span>
             </div>
             <div className="min-w-0 flex-1">
               {onOpen ? (
-                <button type="button" onClick={() => onOpen(item)} className="block max-w-full truncate text-left font-bold hover:text-rose">
+                <button type="button" onClick={() => onOpen(item)} className="block max-w-full truncate text-left font-medium hover:underline">
                   {getLabel(item)}
                 </button>
               ) : (
-                <p className="truncate font-bold">{getLabel(item)}</p>
+                <p className="truncate font-medium">{getLabel(item)}</p>
               )}
               {renderMeta && <div className="truncate text-sm text-muted">{renderMeta(item)}</div>}
             </div>
@@ -130,9 +130,9 @@ export function RankingBoard<T extends { id: string }>({
           {Array.from({ length: freeSlots }, (_, i) => (
             <li
               key={i}
-              className="grid min-h-14 place-items-center rounded-3xl border-2 border-dashed border-line text-sm font-bold text-muted"
+              className="grid min-h-14 place-items-center rounded-2xl border-2 border-dashed border-line text-sm font-medium text-muted"
             >
-              {placeLabel(items.length + i)} frei
+              Platz {placeLabel(items.length + i)} frei
             </li>
           ))}
         </ol>

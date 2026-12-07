@@ -61,8 +61,8 @@ function ModalDialog({ onClose, title, description, children, footer, size = 'md
         if (event.target === ref.current) onClose();
       }}
       className={cn(
-        'm-0 mt-auto max-h-[92dvh] w-full max-w-full overflow-hidden rounded-t-[1.75rem] border border-line bg-surface p-0 text-ink shadow-[var(--shadow-lift)]',
-        'sm:m-auto sm:w-[calc(100%-2rem)] sm:rounded-[1.75rem] animate-pop',
+        'm-0 mt-auto max-h-[92dvh] w-full max-w-full overflow-hidden rounded-t-2xl border border-line bg-surface p-0 text-ink shadow-[var(--shadow-lift)]',
+        'sm:m-auto sm:w-[calc(100%-2rem)] sm:rounded-2xl animate-pop',
         SIZES[size],
       )}
     >

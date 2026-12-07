@@ -71,22 +71,19 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
             setActive(0);
           }}
           onKeyDown={onKeyDown}
-          className="min-h-13 w-full rounded-2xl border border-line bg-surface-2 pl-12 pr-4 text-lg focus:border-violet focus:outline-none focus:ring-4 focus:ring-violet/15"
+          className="min-h-13 w-full rounded-xl border border-line bg-surface-2 pl-12 pr-4 text-lg focus:border-violet focus:outline-none focus:ring-4 focus:ring-violet/15"
         />
       </div>
 
       {deferredQuery.trim() && results.length === 0 && (
         <p className="py-8 text-center text-muted">
-          <span className="mb-2 block text-3xl" aria-hidden>
-            🔍
-          </span>
           Nichts gefunden für „{deferredQuery}“.
         </p>
       )}
       {!deferredQuery.trim() && (
         <p className="py-6 text-center text-sm text-muted">
-          Tipp: <kbd className="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 font-sans font-bold">Strg</kbd> +{' '}
-          <kbd className="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 font-sans font-bold">K</kbd> öffnet die Suche überall.
+          Tipp: <kbd className="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 font-sans font-medium">Strg</kbd> +{' '}
+          <kbd className="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 font-sans font-medium">K</kbd> öffnet die Suche überall.
         </p>
       )}
 
@@ -100,7 +97,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
             onMouseEnter={() => setActive(index)}
             onClick={() => go(result.href)}
             className={cn(
-              'flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl px-3 py-2 transition',
+              'flex min-h-14 cursor-pointer items-center gap-3 rounded-xl px-3 py-2 transition',
               index === active ? 'bg-rose-soft' : 'hover:bg-surface-2',
             )}
           >
@@ -108,10 +105,10 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
               {result.emoji}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate font-bold">{result.title}</span>
+              <span className="block truncate font-medium">{result.title}</span>
               <span className="block truncate text-sm text-muted">{result.subtitle}</span>
             </span>
-            <span className="hidden shrink-0 rounded-full bg-surface px-2 py-0.5 text-xs font-bold text-muted sm:block">{result.group}</span>
+            <span className="hidden shrink-0 rounded-full bg-surface px-2 py-0.5 text-xs font-medium text-muted sm:block">{result.group}</span>
           </li>
         ))}
       </ul>

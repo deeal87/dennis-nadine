@@ -37,18 +37,18 @@ export function AccountSection() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 id="account-title" className="text-xl font-semibold">
-            💞 Gemeinsam bearbeiten
+            Gemeinsam bearbeiten
           </h2>
           <p className="text-sm text-muted">Alles, was ihr eintragt, landet automatisch bei euch beiden – kein Speichern-Knopf nötig.</p>
         </div>
-        <span className={cn('inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1.5 text-sm font-extrabold', look.tone)} role="status">
+        <span className={cn('inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1.5 text-sm font-semibold', look.tone)} role="status">
           <look.icon className={cn('size-4', look.spin && 'animate-spin')} aria-hidden />
           {look.label}
         </span>
       </div>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-2 text-sm font-bold">Auf diesem Gerät ist angemeldet:</legend>
+        <legend className="mb-2 text-sm font-medium">Auf diesem Gerät ist angemeldet:</legend>
         <div className="grid grid-cols-2 gap-2 sm:max-w-sm">
           {PEOPLE.map((person) => (
             <button
@@ -57,8 +57,8 @@ export function AccountSection() {
               aria-pressed={userName === person}
               onClick={() => void switchPerson(person)}
               className={cn(
-                'flex min-h-14 flex-col items-center justify-center rounded-2xl border-2 font-bold transition',
-                userName === person ? 'border-rose bg-rose-soft text-rose' : 'border-line bg-surface-2 text-muted hover:border-violet/40',
+                'flex min-h-14 flex-col items-center justify-center rounded-xl border-2 font-medium transition',
+                userName === person ? 'border-ink bg-surface-2 text-ink' : 'border-line text-ink hover:border-ink/25',
               )}
             >
               {COUPLE[person].name}
@@ -74,12 +74,12 @@ export function AccountSection() {
       </p>
 
       {status.phase === 'not-configured' && (
-        <p className="rounded-2xl bg-surface-2 p-3 text-sm">
+        <p className="rounded-xl bg-surface-2 p-3 text-sm">
           Der gemeinsame Speicher ist noch nicht eingerichtet. Einmalig in Vercel: <strong>Storage → Upstash Redis</strong> (kostenlos) mit diesem
           Projekt verbinden und neu deployen. Bis dahin bleibt alles auf diesem Gerät.
         </p>
       )}
-      {status.message && status.phase !== 'not-configured' && status.phase !== 'synced' && <p className="text-sm font-bold text-danger">{status.message}</p>}
+      {status.message && status.phase !== 'not-configured' && status.phase !== 'synced' && <p className="text-sm font-medium text-danger">{status.message}</p>}
 
       <div className="flex flex-wrap gap-2">
         <Button variant="soft" size="sm" onClick={() => void syncNow()} disabled={status.phase === 'syncing'}>

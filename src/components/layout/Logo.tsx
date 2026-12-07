@@ -1,5 +1,6 @@
 import { useRef, type MouseEvent } from 'react';
 import { Link } from 'react-router';
+import { Heart } from 'lucide-react';
 import { PATHS } from '@/app/paths';
 import { useEasterEgg } from '../animations/EasterEggs';
 import { burstAt } from '../animations/burst';
@@ -24,16 +25,14 @@ export function Logo({ compact = false }: { compact?: boolean }) {
   };
 
   return (
-    <Link to={PATHS.home} onClick={onClick} className="group inline-flex min-h-11 items-center gap-2 rounded-2xl" aria-label="Dennis ❤️ Nadine – zur Startseite">
-      <span className="grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-rose to-violet text-lg text-white shadow-[var(--shadow-soft)] transition group-hover:rotate-6">
-        <span className="animate-heartbeat" aria-hidden>
-          ❤️
-        </span>
+    <Link to={PATHS.home} onClick={onClick} className="group inline-flex min-h-10 items-center gap-2.5 rounded-lg" aria-label="Dennis & Nadine – zur Startseite">
+      <span className="grid size-8 place-items-center rounded-lg bg-ink text-bg transition group-hover:scale-105">
+        <Heart className="size-4 fill-current" aria-hidden />
       </span>
       {!compact && (
         <span className="leading-tight">
-          <span className="block font-display text-lg font-semibold">Dennis ❤️ Nadine</span>
-          <span className="block text-xs font-bold text-muted">Baby & Babe</span>
+          <span className="block text-[15px] font-semibold tracking-tight">Dennis & Nadine</span>
+          <span className="block text-xs text-muted">Baby & Babe</span>
         </span>
       )}
     </Link>

@@ -50,9 +50,6 @@ export function ImagePickerDialog({ domain, initialQuery, context, selectedUrl, 
         {info.hint && <p className="text-sm text-muted">{info.hint}</p>}
         {search.status === 'done' && search.results.length === 0 ? (
           <p className="py-10 text-center text-muted">
-            <span className="mb-2 block text-3xl" aria-hidden>
-              🖼️
-            </span>
             Keine Bilder gefunden. Probiert einen anderen Suchbegriff – oder ladet ein eigenes Foto hoch.
           </p>
         ) : (

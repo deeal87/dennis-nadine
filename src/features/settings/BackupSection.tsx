@@ -24,7 +24,7 @@ export function BackupSection() {
   const exportNow = async () => {
     try {
       downloadJson(backupFileName(), await exportBackup());
-      toast({ message: 'Backup exportiert 💾' });
+      toast({ message: 'Backup exportiert' });
     } catch (error) {
       toast({ tone: 'error', message: `Export fehlgeschlagen: ${error instanceof Error ? error.message : 'unbekannter Fehler'}` });
     }
@@ -45,7 +45,7 @@ export function BackupSection() {
     setImporting(true);
     try {
       await importBackup(analysis);
-      toast({ message: 'Backup wiederhergestellt ✨' });
+      toast({ message: 'Backup wiederhergestellt' });
       setAnalysis(null);
     } catch (error) {
       toast({ tone: 'error', message: `Import fehlgeschlagen – eure Daten wurden nicht verändert. (${error instanceof Error ? error.message : ''})` });
@@ -69,7 +69,7 @@ export function BackupSection() {
     <section className="card flex flex-col gap-4 p-5 sm:p-6" aria-labelledby="backup-title">
       <div>
         <h2 id="backup-title" className="text-xl font-semibold">
-          💾 Backup & Wiederherstellung
+          Backup & Wiederherstellung
         </h2>
         <p className="text-sm text-muted">
           Alle Daten liegen nur in diesem Browser. Exportiert regelmäßig ein Backup – damit könnt ihr alles auf einem anderen Gerät
@@ -86,8 +86,8 @@ export function BackupSection() {
         <input ref={fileInput} type="file" accept="application/json,.json" className="sr-only" tabIndex={-1} aria-hidden onChange={(e) => void onFile(e.target.files?.[0])} />
       </div>
 
-      <div className="mt-2 rounded-3xl border border-danger/30 bg-danger-soft/50 p-4">
-        <h3 className="flex items-center gap-2 font-bold text-danger">
+      <div className="mt-2 rounded-2xl border border-danger/30 bg-danger-soft/50 p-4">
+        <h3 className="flex items-center gap-2 font-medium text-danger">
           <TriangleAlert className="size-5" aria-hidden /> Gefahrenzone
         </h3>
         <p className="mb-3 text-sm text-muted">Löscht wirklich alles auf diesem Gerät. Exportiert vorher ein Backup!</p>
@@ -130,7 +130,7 @@ export function BackupSection() {
                     </li>
                   ))}
                 </ul>
-                <p className="rounded-2xl bg-peach-soft p-3 font-semibold">
+                <p className="rounded-xl bg-peach-soft p-3 font-semibold">
                   Achtung: Beim Import werden alle aktuellen Daten auf diesem Gerät durch das Backup ersetzt.
                 </p>
               </>
@@ -138,8 +138,8 @@ export function BackupSection() {
               <p className="text-danger">Diese Datei kann nicht importiert werden. Eure aktuellen Daten bleiben unverändert.</p>
             )}
             {analysis.issues.length > 0 && (
-              <details open={!analysis.valid} className="rounded-2xl border border-line p-3">
-                <summary className="cursor-pointer font-bold">
+              <details open={!analysis.valid} className="rounded-xl border border-line p-3">
+                <summary className="cursor-pointer font-medium">
                   {analysis.valid ? `${analysis.issues.length} ungültige Einträge werden übersprungen` : 'Details'}
                 </summary>
                 <ul className="mt-2 max-h-40 list-disc overflow-y-auto pl-5 text-muted">
@@ -177,7 +177,7 @@ export function BackupSection() {
             Alle Anime, Rezepte, Dates, Sammlungen, Erinnerungen, Timeline-Momente und Einstellungen auf diesem Gerät werden gelöscht. Das
             lässt sich <strong>nicht</strong> rückgängig machen. Danach startet die App im Ausgangszustand.
           </p>
-          <label className="flex flex-col gap-1.5 font-bold">
+          <label className="flex flex-col gap-1.5 font-medium">
             Zum Bestätigen „{RESET_WORD}“ eintippen
             <input className={inputClass} value={resetWord} onChange={(e) => setResetWord(e.target.value)} autoComplete="off" />
           </label>

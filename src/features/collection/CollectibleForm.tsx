@@ -111,7 +111,7 @@ export function CollectibleForm<T extends CollectibleItem>({ config, item, prese
           <option key={group} value={group} />
         ))}
       </datalist>
-      <SwitchField label="💖 Favorit" checked={draft.favorite} onChange={(v) => set('favorite', v)} />
+      <SwitchField label="Favorit" checked={draft.favorite} onChange={(v) => set('favorite', v)} />
       <TextAreaField label="Notizen" value={draft.notes} onChange={(v) => set('notes', v)} />
     </FormModal>
   );

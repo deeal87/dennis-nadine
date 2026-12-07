@@ -15,10 +15,10 @@ export function ProgressBar({ value, max, label, showDetails = true, className }
     <div className={cn('space-y-1.5', className)}>
       {showDetails && (
         <div className="flex items-baseline justify-between gap-3 text-sm">
-          <span className="font-bold">
+          <span className="font-medium">
             {value} / {max} <span className="font-semibold text-muted">{label}</span>
           </span>
-          <span className="font-display font-semibold text-rose">{percent} %</span>
+          <span className="font-semibold tabular-nums">{percent} %</span>
         </div>
       )}
       <div
@@ -30,7 +30,7 @@ export function ProgressBar({ value, max, label, showDetails = true, className }
         className="h-3 overflow-hidden rounded-full bg-surface-2 ring-1 ring-line ring-inset"
       >
         <div
-          className="h-full rounded-full bg-gradient-to-r from-rose via-violet to-peach transition-[width] duration-700 ease-out"
+          className="h-full rounded-full bg-ink transition-[width] duration-700 ease-out"
           style={{ width: `${percent}%` }}
         />
       </div>

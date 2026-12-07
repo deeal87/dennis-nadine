@@ -45,17 +45,17 @@ export function RatingStars({ value = 0, onChange, label, size = 'md' }: RatingS
 const RATING_ROWS = [
   { key: 'dennisRating', label: 'Dennis', nickname: 'Baby' },
   { key: 'nadineRating', label: 'Nadine', nickname: 'Babe' },
-  { key: 'sharedRating', label: 'Gemeinsam', nickname: '❤️' },
+  { key: 'sharedRating', label: 'Gemeinsam', nickname: 'Zusammen' },
 ] as const;
 
 export function RatingsEditor({ value, onChange }: { value: Ratings; onChange: (value: Ratings) => void }) {
   return (
-    <fieldset className="rounded-2xl border border-line bg-surface-2/50 p-3">
-      <legend className="px-1 text-sm font-bold">Bewertungen</legend>
+    <fieldset className="rounded-xl border border-line bg-surface-2/50 p-3">
+      <legend className="px-1 text-sm font-medium">Bewertungen</legend>
       <div className="flex flex-col">
         {RATING_ROWS.map((row) => (
           <div key={row.key} className="flex flex-wrap items-center justify-between gap-x-3">
-            <span className="text-sm font-bold">
+            <span className="text-sm font-medium">
               {row.label} <span className="font-semibold text-muted">({row.nickname})</span>
             </span>
             <RatingStars
@@ -82,10 +82,10 @@ export function RatingsDetails({ ratings }: { ratings: Ratings }) {
   const rows = RATING_ROWS.filter((row) => ratings[row.key]);
   if (rows.length === 0) return null;
   return (
-    <dl className="grid gap-1.5 rounded-2xl bg-surface-2 p-3">
+    <dl className="grid gap-1.5 rounded-xl bg-surface-2 p-3">
       {rows.map((row) => (
         <div key={row.key} className="flex items-center justify-between gap-3">
-          <dt className="text-sm font-bold">
+          <dt className="text-sm font-medium">
             {row.label} <span className="text-muted">({row.nickname})</span>
           </dt>
           <dd>

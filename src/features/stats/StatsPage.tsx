@@ -36,9 +36,9 @@ function useWorld(): WorldData {
 
 function Card({ title, subtitle, children, className }: { title: string; subtitle?: string; children: ReactNode; className?: string }) {
   return (
-    <section className={`card flex flex-col gap-4 p-5 sm:p-6 ${className ?? ''}`}>
+    <section className={`flex flex-col gap-4 rounded-2xl border border-line p-5 sm:p-6 ${className ?? ''}`}>
       <div>
-        <h2 className="text-xl font-semibold">{title}</h2>
+        <h2 className="text-[15px] font-semibold">{title}</h2>
         {subtitle && <p className="text-sm text-muted">{subtitle}</p>}
       </div>
       {children}
@@ -46,14 +46,11 @@ function Card({ title, subtitle, children, className }: { title: string; subtitl
   );
 }
 
-function Tile({ emoji, label, value }: { emoji: string; label: string; value: string | number }) {
+function Tile({ label, value }: { label: string; value: string | number }) {
   return (
-    <li className="card flex flex-col gap-1 p-4">
-      <span className="text-xl" aria-hidden>
-        {emoji}
-      </span>
-      <span className="text-2xl font-extrabold leading-none">{value}</span>
-      <span className="text-xs font-bold text-muted">{label}</span>
+    <li className="flex flex-col justify-between gap-3 bg-surface p-4">
+      <span className="text-[13px] text-muted">{label}</span>
+      <span className="text-[1.75rem] font-semibold leading-none tracking-tight">{value}</span>
     </li>
   );
 }
@@ -85,19 +82,19 @@ export default function StatsPage() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <section className="card pattern-waves relative flex flex-col justify-center gap-1 overflow-hidden p-6 lg:row-span-2" aria-label="Gemeinsame Momente">
-          <span className="text-sm font-bold text-muted">Gemeinsame Momente {periodLabel}</span>
-          <span className="text-6xl font-extrabold leading-none">{stats.total}</span>
-          <span className="text-sm text-muted">Anime, Dates, Memories, erfüllte Träume & Timeline</span>
+        <section className="flex flex-col justify-end gap-2 rounded-2xl bg-ink p-6 text-bg lg:row-span-2" aria-label="Gemeinsame Momente">
+          <span className="text-sm text-bg/65">Gemeinsame Momente {periodLabel}</span>
+          <span className="text-[4.5rem] font-semibold leading-none tracking-[-0.04em]">{stats.total}</span>
+          <span className="text-[13px] text-bg/55">Anime, Dates, Memories, erfüllte Träume und Timeline</span>
         </section>
 
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-2" aria-label="Highlights">
-          <Tile emoji="🎬" label="Anime geschaut" value={stats.byKind.anime} />
-          <Tile emoji="❤️" label="Dates erlebt" value={stats.byKind.date} />
-          <Tile emoji="📸" label="Memories" value={stats.byKind.memory} />
-          <Tile emoji="🌠" label="Träume erfüllt" value={stats.byKind.bucket} />
-          <Tile emoji="🍜" label="Neue Rezepte" value={stats.newRecipes} />
-          <Tile emoji="🎁" label="Neu in der Sammlung" value={stats.newCollectibles} />
+        <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3 lg:col-span-2" aria-label="Highlights">
+          <Tile label="Anime geschaut" value={stats.byKind.anime} />
+          <Tile label="Dates erlebt" value={stats.byKind.date} />
+          <Tile label="Memories" value={stats.byKind.memory} />
+          <Tile label="Träume erfüllt" value={stats.byKind.bucket} />
+          <Tile label="Neue Rezepte" value={stats.newRecipes} />
+          <Tile label="Neu in der Sammlung" value={stats.newCollectibles} />
         </ul>
 
         <Card
@@ -124,14 +121,14 @@ export default function StatsPage() {
           {ratings ? (
             <div className="flex flex-col gap-3">
               <p>
-                <span className="text-4xl font-extrabold">{ratings.agreement} %</span>{' '}
-                <span className="text-sm font-bold text-muted">Einigkeit bei {ratings.pairs} Bewertungen</span>
+                <span className="text-4xl font-semibold">{ratings.agreement} %</span>{' '}
+                <span className="text-sm font-medium text-muted">Einigkeit bei {ratings.pairs} Bewertungen</span>
               </p>
               <dl className="grid grid-cols-2 gap-2 text-sm">
                 {(['dennis', 'nadine'] as const).map((p) => (
-                  <div key={p} className="rounded-2xl bg-surface-2 p-3">
-                    <dt className="font-bold text-muted">Ø {COUPLE[p].name}</dt>
-                    <dd className="text-xl font-extrabold">{stars(ratings[p])} ★</dd>
+                  <div key={p} className="rounded-xl bg-surface-2 p-3">
+                    <dt className="font-medium text-muted">Ø {COUPLE[p].name}</dt>
+                    <dd className="text-xl font-semibold">{stars(ratings[p])} <span className="text-sm font-normal text-muted">/ 5</span></dd>
                   </div>
                 ))}
               </dl>

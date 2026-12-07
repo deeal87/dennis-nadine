@@ -102,12 +102,12 @@ export function PhotoCapture<T extends CollectibleItem>({ config, existingNames,
     >
       <div className="flex flex-col gap-5">
         <div className="grid gap-4 sm:grid-cols-[minmax(0,14rem)_1fr]">
-          <label className="relative grid aspect-square cursor-pointer place-items-center overflow-hidden rounded-3xl border-2 border-dashed border-line bg-surface-2 text-center transition hover:border-violet">
+          <label className="relative grid aspect-square cursor-pointer place-items-center overflow-hidden rounded-2xl border-2 border-dashed border-line bg-surface-2 text-center transition hover:border-violet">
             {previewUrl ? (
               <img src={previewUrl} alt="Ausgewähltes Foto" className="absolute inset-0 size-full object-cover" />
             ) : (
-              <span className="p-4 text-sm font-bold text-muted">
-                <Camera className="mx-auto mb-2 size-8 text-violet" aria-hidden />
+              <span className="p-4 text-sm font-medium text-muted">
+                <Camera className="mx-auto mb-2 size-8 text-muted" aria-hidden />
                 Foto aufnehmen oder auswählen
               </span>
             )}
@@ -133,9 +133,9 @@ export function PhotoCapture<T extends CollectibleItem>({ config, existingNames,
                 </Button>
               </>
             ) : (
-              <p className="rounded-2xl bg-violet-soft p-3 text-ink">
+              <p className="rounded-xl bg-violet-soft p-3 text-ink">
                 <strong>Ehrlich gesagt:</strong> Eine automatische Bilderkennung ist (noch) nicht verbunden. Nutzt das Foto als Spickzettel und
-                tippt die {config.nounPlural} unten schnell ein – mit <kbd className="font-bold">Enter</kbd> geht es zur nächsten Zeile. Das Foto
+                tippt die {config.nounPlural} unten schnell ein – mit <kbd className="font-medium">Enter</kbd> geht es zur nächsten Zeile. Das Foto
                 bleibt nur auf diesem Gerät und wird nicht gespeichert.
               </p>
             )}
@@ -149,11 +149,11 @@ export function PhotoCapture<T extends CollectibleItem>({ config, existingNames,
         </div>
 
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 font-display text-lg font-semibold">Gefundene {config.nounPlural}</legend>
+          <legend className="mb-2 text-lg font-semibold">Gefundene {config.nounPlural}</legend>
           {rows.map((row, index) => {
             const duplicate = row.name.trim() && existing.has(normalizeText(row.name));
             return (
-              <div key={row.id} className={cn('flex flex-wrap items-center gap-2 rounded-2xl border border-line p-2', !row.selected && 'opacity-60')}>
+              <div key={row.id} className={cn('flex flex-wrap items-center gap-2 rounded-xl border border-line p-2', !row.selected && 'opacity-60')}>
                 <input
                   type="checkbox"
                   aria-label={`${row.name || `Zeile ${index + 1}`} übernehmen`}

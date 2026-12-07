@@ -80,23 +80,23 @@ export function SeriesPanel<T extends CollectibleItem>({ config, items, onWish }
                   <ProgressBar value={entry.owned} max={entry.total} label="gesammelt" />
                   {entry.missing.length > 0 ? (
                     <details className="group">
-                      <summary className="cursor-pointer text-sm font-bold text-violet">Noch nicht in unserer Sammlung ({entry.missing.length})</summary>
+                      <summary className="cursor-pointer text-sm font-medium text-muted">Noch nicht in unserer Sammlung ({entry.missing.length})</summary>
                       <ul className="mt-2 flex flex-col gap-1">
                         {entry.missing.map((missing) => (
                           <li key={missing.id} className="flex items-center justify-between gap-2 rounded-xl bg-surface-2 py-1 pl-3 pr-1 text-sm">
                             <span className="min-w-0 truncate">
-                              {missing.number && <span className="mr-1 font-bold text-muted">#{missing.number}</span>}
+                              {missing.number && <span className="mr-1 font-medium text-muted">#{missing.number}</span>}
                               {missing.name}
                             </span>
                             <Button size="sm" variant="ghost" onClick={() => onWish(missing.name, entry.name, missing.number)}>
-                              🎀 Wünschen
+                              Wünschen
                             </Button>
                           </li>
                         ))}
                       </ul>
                     </details>
                   ) : (
-                    <p className="text-sm font-bold text-mint">🎉 Komplett! Alles gesammelt.</p>
+                    <p className="text-sm font-medium text-mint">Komplett! Alles gesammelt.</p>
                   )}
                 </>
               ) : (

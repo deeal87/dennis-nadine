@@ -29,17 +29,17 @@ export function AnimeCard({ anime, inTop3, top3Full, onOpen, onEdit, onDelete, o
       muted={anime.status === 'dropped'}
       badges={
         <Tag tone={status.tone} className="shadow-sm">
-          {status.emoji} {status.label}
+          {status.label}
         </Tag>
       }
       footer={
         <>
           {!inTop3 && anime.status !== 'completed' && anime.status !== 'dropped' && (
             <Button size="sm" variant="soft" onClick={onAddTop3} disabled={top3Full} title={top3Full ? 'Top 3 ist voll' : undefined}>
-              🥇 Zur Top 3
+              Zur Top 3
             </Button>
           )}
-          {inTop3 && <Tag tone="gold">🏆 In unserer Top 3</Tag>}
+          {inTop3 && <Tag tone="gold">In unserer Top 3</Tag>}
           <EditDeleteActions label={anime.title} onEdit={onEdit} onDelete={onDelete} />
         </>
       }

@@ -6,24 +6,23 @@ export type ButtonVariant = 'primary' | 'secondary' | 'soft' | 'ghost' | 'danger
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary:
-    'bg-primary text-on-primary shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-lift)] hover:-translate-y-0.5 hover:brightness-105',
-  secondary: 'bg-surface text-ink border border-line hover:border-violet/50 hover:bg-surface-2',
-  soft: 'bg-violet-soft text-violet hover:brightness-95 dark:hover:brightness-125',
+  primary: 'bg-primary text-on-primary hover:opacity-85',
+  secondary: 'bg-surface text-ink border border-line hover:border-ink/25 hover:bg-surface-2',
+  soft: 'bg-surface-2 text-ink hover:bg-line',
   ghost: 'text-muted hover:text-ink hover:bg-surface-2',
   danger: 'bg-danger-soft text-danger hover:bg-danger hover:text-white dark:hover:text-bg',
 };
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: 'min-h-9 px-3 text-sm gap-1.5',
-  md: 'min-h-11 px-4 text-[0.95rem] gap-2',
-  lg: 'min-h-13 px-6 text-base gap-2.5',
+  sm: 'min-h-8 px-3 text-[13px] gap-1.5',
+  md: 'min-h-10 px-4 text-sm gap-2',
+  lg: 'min-h-12 px-5 text-[15px] gap-2',
 };
 
 export function buttonClasses(variant: ButtonVariant = 'primary', size: ButtonSize = 'md', className?: string): string {
   return cn(
-    'inline-flex select-none items-center justify-center rounded-full font-bold transition duration-200 ease-out',
-    'disabled:pointer-events-none disabled:opacity-50 active:scale-[0.97]',
+    'inline-flex select-none items-center justify-center rounded-xl font-medium transition duration-150 ease-out',
+    'disabled:pointer-events-none disabled:opacity-40 active:scale-[0.98]',
     VARIANTS[variant],
     SIZES[size],
     className,
@@ -67,8 +66,9 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       aria-label={label}
       title={label}
       className={cn(
-        buttonClasses(variant, 'md', 'size-11 !px-0'),
-        active && 'bg-rose-soft text-rose',
+        // A size passed via className replaces the default 40px square.
+        buttonClasses(variant, 'md', cn(!className?.includes('size-') && 'size-10', '!min-h-0 !px-0')),
+        active && 'bg-surface-2 text-ink',
         className,
       )}
       {...rest}

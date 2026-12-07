@@ -1,7 +1,7 @@
 import type { Person } from '@/types/models';
 import { Tag } from '@/components/ui/Tag';
 
-const LABELS: Record<Person, string> = { dennis: '💙 Dennis’ Wunsch', nadine: '💗 Nadines Wunsch' };
+const LABELS: Record<Person, string> = { dennis: 'Dennis’ Wunsch', nadine: 'Nadines Wunsch' };
 
 export function InterestBadges({ people }: { people?: Person[] }) {
   if (!people?.length) return null;

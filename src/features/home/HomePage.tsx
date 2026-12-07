@@ -8,15 +8,12 @@ import { ActivityFeed } from './ActivityFeed';
 export default function HomePage() {
   useDocumentTitle('');
   return (
-    <div className="flex flex-col gap-6 sm:gap-8">
+    <div className="flex flex-col gap-10 sm:gap-12">
       <Hero />
       <TodayCard />
       <StatCards />
-      <ActivityFeed />
       <WorldOverview />
-      <p className="pb-4 text-center text-sm text-muted">
-        Gemacht mit <span className="text-rose">❤️</span> für Baby & Babe
-      </p>
+      <ActivityFeed />
     </div>
   );
 }

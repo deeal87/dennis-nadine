@@ -63,8 +63,8 @@ function PowerUp() {
         <p className="text-6xl" aria-hidden>
           ⚡❤️⚡
         </p>
-        <p className="mt-3 font-display text-4xl font-bold drop-shadow-[0_0_18px_rgb(255_212_121)]">Power-Up!</p>
-        <p className="mt-1 text-lg font-bold">Baby & Babe – Liebes-Level: über 9000!</p>
+        <p className="mt-3 text-4xl font-medium drop-shadow-[0_0_18px_rgb(255_212_121)]">Power-Up!</p>
+        <p className="mt-1 text-lg font-medium">Baby & Babe – Liebes-Level: über 9000!</p>
       </div>
     </div>
   );
@@ -91,10 +91,10 @@ function Sakura() {
       ))}
       <div className="absolute inset-0 grid place-items-center">
         <div className="card px-10 py-8 text-center animate-pop">
-          <p className="font-display text-7xl text-rose" aria-hidden>
+          <p className="text-7xl text-rose" aria-hidden>
             愛
           </p>
-          <p className="mt-2 font-display text-2xl font-semibold">Baby ❤️ Babe</p>
+          <p className="mt-2 text-2xl font-semibold">Baby ❤️ Babe</p>
           <p className="text-sm text-muted">Für immer unsere kleine Anime-Welt</p>
         </div>
       </div>

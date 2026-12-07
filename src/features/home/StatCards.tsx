@@ -30,20 +30,16 @@ export function StatCards() {
   ];
 
   return (
-    <section aria-label="Unsere Welt in Zahlen">
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+    <section aria-label="Unsere Welt in Zahlen" className="overflow-hidden rounded-2xl border border-line">
+      <ul className="grid grid-cols-2 gap-px bg-line sm:grid-cols-3 lg:grid-cols-6">
         {stats.map((stat) => (
-          <li key={stat.label}>
-            <Link
-              to={stat.to}
-              className={`card group flex h-full flex-col gap-1 bg-gradient-to-br ${stat.tint} to-surface p-4 transition hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]`}
-            >
-              <span className="text-2xl transition group-hover:scale-110" aria-hidden>
-                {stat.emoji}
+          <li key={stat.label} className="bg-surface">
+            <Link to={stat.to} className="group flex h-full flex-col gap-3 p-4 transition hover:bg-surface-2 sm:p-5">
+              <span className="text-[13px] text-muted">{stat.label}</span>
+              <span>
+                <span className="block text-[1.75rem] font-semibold leading-none tracking-tight">{stat.value}</span>
+                <span className="mt-1 block text-xs text-muted">{stat.suffix}</span>
               </span>
-              <span className="text-sm font-bold text-muted">{stat.label}</span>
-              <span className="font-display text-3xl font-bold leading-none">{stat.value}</span>
-              <span className="text-xs font-bold text-muted">{stat.suffix}</span>
             </Link>
           </li>
         ))}

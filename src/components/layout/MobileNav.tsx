@@ -23,8 +23,8 @@ export function MobileTopBar({ onSearch }: { onSearch: () => void }) {
 
 const tabClass = (active: boolean) =>
   cn(
-    'flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl text-[0.7rem] font-extrabold transition',
-    active ? 'text-rose' : 'text-muted',
+    'flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium transition',
+    active ? 'text-ink' : 'text-muted',
   );
 
 export function BottomNav() {
@@ -41,9 +41,7 @@ export function BottomNav() {
               <NavLink to={item.to} end={item.to === '/'} className={({ isActive }) => tabClass(isActive)}>
                 {({ isActive }) => (
                   <>
-                    <span className={cn('grid h-7 w-12 place-items-center rounded-full transition', isActive && 'bg-rose-soft')}>
-                      <item.icon className="size-5" aria-hidden />
-                    </span>
+                    <item.icon className="size-[22px]" strokeWidth={isActive ? 2.1 : 1.7} aria-hidden />
                     {item.label}
                   </>
                 )}
@@ -52,16 +50,14 @@ export function BottomNav() {
           ))}
           <li className="flex flex-1">
             <button type="button" className={tabClass(moreOpen)} onClick={() => setMoreOpen(true)} aria-haspopup="dialog">
-              <span className="relative grid h-7 w-12 place-items-center rounded-full">
-                <Ellipsis className="size-5" aria-hidden />
-              </span>
+              <Ellipsis className="size-[22px]" strokeWidth={1.7} aria-hidden />
               Mehr
             </button>
           </li>
         </ul>
       </nav>
-      <Modal open={moreOpen} onClose={() => setMoreOpen(false)} title="Mehr aus unserer Welt">
-        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+      <Modal open={moreOpen} onClose={() => setMoreOpen(false)} title="Mehr">
+        <ul className="-mx-2 flex flex-col">
           {MOBILE_MORE.map((item) => (
             <li key={item.to}>
               <NavLink
@@ -69,21 +65,19 @@ export function BottomNav() {
                 onClick={() => setMoreOpen(false)}
                 className={({ isActive }) =>
                   cn(
-                    'flex min-h-20 flex-col items-center justify-center gap-1 rounded-3xl border p-3 text-center font-bold transition',
-                    isActive ? 'border-rose bg-rose-soft text-rose' : 'border-line bg-surface-2 hover:border-violet/40',
+                    'flex min-h-12 items-center gap-3 rounded-lg px-2 text-[15px] font-medium transition',
+                    isActive ? 'bg-surface-2 text-ink' : 'text-ink hover:bg-surface-2',
                   )
                 }
               >
-                <span className="relative text-2xl" aria-hidden>
-                  {item.emoji}
-                </span>
+                <item.icon className="size-5 text-muted" strokeWidth={1.75} aria-hidden />
                 <span>{item.label}</span>
               </NavLink>
             </li>
           ))}
         </ul>
-        <div className="mt-5 flex items-center justify-between gap-3 rounded-3xl bg-surface-2 p-3">
-          <span className="text-sm font-bold">Farbschema</span>
+        <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-4">
+          <span className="text-sm font-medium">Farbschema</span>
           <ThemeSwitcher />
         </div>
       </Modal>

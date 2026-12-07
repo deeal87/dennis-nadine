@@ -23,16 +23,15 @@ export function FilterChips<T>({ filters, value, onChange, items, label }: Filte
             aria-pressed={active}
             onClick={() => onChange(filter.id)}
             className={cn(
-              'inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-bold transition',
+              'inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-medium transition',
               active
-                ? 'border-transparent bg-ink text-bg shadow-[var(--shadow-soft)]'
-                : 'border-line bg-surface text-muted hover:border-violet/40 hover:text-ink',
+                ? 'border-ink bg-ink text-bg'
+                : 'border-line bg-surface text-muted hover:border-ink/25 hover:text-ink',
             )}
           >
-            {filter.emoji && <span aria-hidden>{filter.emoji}</span>}
             {filter.label}
             {items && (
-              <span className={cn('rounded-full px-1.5 text-xs', active ? 'bg-bg/20' : 'bg-surface-2')}>
+              <span className={cn('tabular-nums text-xs', active ? 'text-bg/60' : 'text-muted/70')}>
                 {countMatches(items, filter)}
               </span>
             )}

@@ -25,7 +25,7 @@ export function TagInput({ label, value, onChange, suggestions = [], placeholder
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-sm font-bold">
+      <label htmlFor={id} className="text-sm font-medium">
         {label}
       </label>
       {value.length > 0 && (
@@ -36,7 +36,7 @@ export function TagInput({ label, value, onChange, suggestions = [], placeholder
                 type="button"
                 onClick={() => toggle(tag)}
                 aria-label={`${tag} entfernen`}
-                className="inline-flex min-h-9 items-center gap-1 rounded-full bg-rose-soft pl-3 pr-2 text-sm font-bold text-rose"
+                className="inline-flex min-h-9 items-center gap-1 rounded-full bg-rose-soft pl-3 pr-2 text-sm font-medium text-rose"
               >
                 {tag} <X className="size-3.5" aria-hidden />
               </button>
@@ -71,7 +71,7 @@ export function TagInput({ label, value, onChange, suggestions = [], placeholder
                 key={suggestion}
                 type="button"
                 onClick={() => toggle(suggestion)}
-                className={cn('min-h-8 rounded-full border border-dashed border-line px-2.5 text-xs font-bold text-muted hover:border-violet hover:text-violet')}
+                className={cn('min-h-8 rounded-full border border-dashed border-line px-2.5 text-xs font-medium text-muted hover:border-ink/30 hover:text-ink')}
               >
                 + {suggestion}
               </button>

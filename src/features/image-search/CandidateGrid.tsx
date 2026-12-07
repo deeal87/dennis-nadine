@@ -21,7 +21,7 @@ export function CandidateGrid({ candidates, selectedUrl, onPick, loading, compac
     return (
       <div className={cn('grid gap-2', grid)} aria-busy="true" aria-label="Bilder werden gesucht">
         {Array.from({ length: compact ? 6 : 8 }, (_, i) => (
-          <div key={i} className="skeleton aspect-[3/4] rounded-2xl" />
+          <div key={i} className="skeleton aspect-[3/4] rounded-xl" />
         ))}
       </div>
     );
@@ -37,7 +37,7 @@ export function CandidateGrid({ candidates, selectedUrl, onPick, loading, compac
             aria-pressed={selectedUrl === c.url}
             title={`${c.title} · ${c.source}`}
             className={cn(
-              'group relative block aspect-[3/4] w-full overflow-hidden rounded-2xl bg-surface-2 ring-offset-2 ring-offset-surface transition hover:scale-[1.03]',
+              'group relative block aspect-[3/4] w-full overflow-hidden rounded-xl bg-surface-2 ring-offset-2 ring-offset-surface transition hover:scale-[1.03]',
               selectedUrl === c.url ? 'ring-4 ring-rose' : 'hover:ring-2 hover:ring-violet',
             )}
           >
@@ -51,7 +51,7 @@ export function CandidateGrid({ candidates, selectedUrl, onPick, loading, compac
               className="absolute inset-0 size-full object-cover"
             />
             {!compact && (
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-2 pt-6 text-left text-xs font-bold text-white">
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-2 pt-6 text-left text-xs font-medium text-white">
                 <span className="line-clamp-2">{c.title}</span>
                 <span className="font-semibold opacity-80">{c.source}</span>
               </span>

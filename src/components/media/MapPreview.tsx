@@ -32,7 +32,7 @@ export function MapPreview({ mapsUrl, address, name }: MapPreviewProps) {
         )}
       </div>
       {showMap && query && (
-        <div className="overflow-hidden rounded-3xl border border-line">
+        <div className="overflow-hidden rounded-2xl border border-line">
           <iframe
             title={`Karte: ${name}`}
             src={mapsEmbedUrl(query)}

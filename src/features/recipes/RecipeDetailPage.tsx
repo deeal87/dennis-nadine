@@ -60,7 +60,7 @@ export default function RecipeDetailPage() {
         </Link>
         <div className="flex gap-2">
           <Button variant={recipe.favorite ? 'soft' : 'secondary'} onClick={() => void actions.patch(recipe.id, { favorite: !recipe.favorite })} aria-pressed={recipe.favorite}>
-            💖 {recipe.favorite ? 'Favorit' : 'Merken'}
+            {recipe.favorite ? 'Favorit' : 'Merken'}
           </Button>
           <Button variant="secondary" icon={Pencil} onClick={() => setEditing(true)}>
             Bearbeiten
@@ -82,22 +82,22 @@ export default function RecipeDetailPage() {
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap gap-1.5">
             <Tag tone="peach">
-              {category.emoji} {category.label}
+              {category.label}
             </Tag>
-            {recipe.vegetarian && <Tag tone="mint">🌱 Vegetarisch</Tag>}
-            {recipe.favorite && <Tag tone="rose">💖 Favorit</Tag>}
+            {recipe.vegetarian && <Tag tone="mint">Vegetarisch</Tag>}
+            {recipe.favorite && <Tag tone="rose">Favorit</Tag>}
           </div>
           <h1 className="text-3xl font-semibold sm:text-4xl">{recipe.title}</h1>
           {recipe.description && <p className="text-muted">{recipe.description}</p>}
-          <div className="flex flex-wrap gap-3 text-sm font-bold">
+          <div className="flex flex-wrap gap-3 text-sm font-medium">
             {recipe.prepMinutes !== undefined && (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1.5">
-                <Clock className="size-4 text-violet" aria-hidden /> {recipe.prepMinutes} Minuten
+                <Clock className="size-4 text-muted" aria-hidden /> {recipe.prepMinutes} Minuten
               </span>
             )}
             {recipe.servings !== undefined && (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1.5">
-                <Users className="size-4 text-violet" aria-hidden /> {recipe.servings} Portionen
+                <Users className="size-4 text-muted" aria-hidden /> {recipe.servings} Portionen
               </span>
             )}
           </div>
@@ -114,9 +114,9 @@ export default function RecipeDetailPage() {
               <ol className="flex flex-col gap-1">
                 {recipe.ingredients.map((ingredient, index) => (
                   <li key={index}>
-                    <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-2xl px-2 hover:bg-surface-2">
+                    <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-2 hover:bg-surface-2">
                       <input type="checkbox" className="size-5 accent-[var(--rose)]" checked={checked.has(index)} onChange={() => toggleIngredient(index)} />
-                      <span className="w-6 text-sm font-extrabold text-rose">{index + 1}.</span>
+                      <span className="w-6 text-sm font-semibold text-rose">{index + 1}.</span>
                       <span className={cn('transition', checked.has(index) && 'text-muted line-through')}>{ingredient}</span>
                     </label>
                   </li>
@@ -130,7 +130,7 @@ export default function RecipeDetailPage() {
               <ol className="flex flex-col gap-4">
                 {recipe.steps.map((step, index) => (
                   <li key={index} className="flex gap-4">
-                    <span className="font-display text-3xl font-bold text-rose/70" aria-hidden>
+                    <span className="text-3xl font-medium text-muted/50" aria-hidden>
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <p className="whitespace-pre-line pt-1.5 leading-relaxed">
@@ -147,7 +147,7 @@ export default function RecipeDetailPage() {
 
       {recipe.notes && (
         <section className="card bg-peach-soft p-5">
-          <h2 className="mb-1 text-lg font-semibold">📝 Unsere Notizen</h2>
+          <h2 className="mb-1 text-lg font-semibold">Unsere Notizen</h2>
           <p className="whitespace-pre-line">{recipe.notes}</p>
         </section>
       )}

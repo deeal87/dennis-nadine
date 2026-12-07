@@ -13,7 +13,7 @@ const OPTIONS = [
 export function ThemeSwitcher({ showLabels = false }: { showLabels?: boolean }) {
   const { theme } = useSettings();
   return (
-    <div role="radiogroup" aria-label="Farbschema" className="inline-flex rounded-full border border-line bg-surface-2 p-1">
+    <div role="radiogroup" aria-label="Farbschema" className="inline-flex rounded-lg border border-line bg-surface-2 p-0.5">
       {OPTIONS.map(({ value, label, icon: Icon }) => (
         <button
           key={value}
@@ -24,8 +24,8 @@ export function ThemeSwitcher({ showLabels = false }: { showLabels?: boolean }) 
           title={label}
           onClick={() => void settingsRepository.update({ theme: value })}
           className={cn(
-            'inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-sm font-bold transition',
-            theme === value ? 'bg-surface text-rose shadow-[var(--shadow-soft)]' : 'text-muted hover:text-ink',
+            'inline-flex min-h-8 min-w-8 items-center justify-center gap-1.5 rounded-md px-2 text-[13px] font-medium transition',
+            theme === value ? 'bg-surface text-ink shadow-[var(--shadow-soft)]' : 'text-muted hover:text-ink',
           )}
         >
           <Icon className="size-4" aria-hidden />
