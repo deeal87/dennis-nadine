@@ -52,6 +52,9 @@ export function DateForm({ place, onClose, onSave }: DateFormProps) {
   const submit = async () => {
     markSubmitted();
     if (hasErrors(errors)) return false;
+    // A changed location invalidates the map pin; the date map looks it up again.
+    const moved =
+      !!place && (place.address !== optional(draft.address) || place.city !== optional(draft.city) || place.mapsUrl !== optional(draft.mapsUrl));
     await onSave(
       {
         name: draft.name.trim(),
@@ -66,6 +69,8 @@ export function DateForm({ place, onClose, onSave }: DateFormProps) {
         priceRange: draft.priceRange ? Number(draft.priceRange) : undefined,
         notes: optional(draft.notes),
         photoUrl: optional(draft.photoUrl),
+        lat: moved ? undefined : place?.lat,
+        lon: moved ? undefined : place?.lon,
         ...draft.ratings,
       },
       place?.id,

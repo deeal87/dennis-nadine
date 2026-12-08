@@ -14,7 +14,7 @@ import { PATHS, withDetail } from '@/app/paths';
 import { cn } from '@/lib/cn';
 import { formatDate } from '@/lib/date';
 import type { FilterDef } from '@/lib/filters';
-import { geocodeAddress } from '../discover/nominatim';
+import { locatePlace } from './locate';
 
 const GERMANY: L.LatLngTuple = [51.16, 10.45];
 const FILTERS: readonly FilterDef<DatePlace>[] = [
@@ -24,7 +24,6 @@ const FILTERS: readonly FilterDef<DatePlace>[] = [
 ];
 
 const located = (p: DatePlace): p is DatePlace & { lat: number; lon: number } => typeof p.lat === 'number' && typeof p.lon === 'number';
-const queryOf = (p: DatePlace) => [p.name, p.address, p.city].filter(Boolean).join(', ');
 
 /** Popup content built with DOM nodes – place names are user data, never HTML. */
 function popupFor(place: DatePlace, open: () => void): HTMLElement {
@@ -57,7 +56,8 @@ export default function MapPage() {
 
   const visible = useMemo(() => items.filter(FILTERS.find((f) => f.id === filter)!.matches), [items, filter]);
   const onMap = visible.filter(located);
-  const missing = items.filter((p) => !located(p) && !notFound.includes(p.id) && queryOf(p) !== p.name);
+  const missing = items.filter((p) => !located(p) && !notFound.includes(p.id));
+  const autoRan = useRef(false);
 
   // Create the map once.
   useEffect(() => {
@@ -104,14 +104,22 @@ export default function MapPage() {
     setLocating({ done: 0, total: queue.length });
     const failed: string[] = [];
     for (const [index, place] of queue.entries()) {
-      const hit = await geocodeAddress(queryOf(place)).catch(() => undefined);
-      if (hit) await dateRepository.update(place.id, hit);
+      const hit = await locatePlace(place).catch(() => undefined);
+      if (hit) await dateRepository.update(place.id, { lat: hit.lat, lon: hit.lon });
       else failed.push(place.id);
       setLocating({ done: index + 1, total: queue.length });
     }
     setNotFound((prev) => [...prev, ...failed]);
     setLocating(null);
   };
+
+  // Places without a pin are looked up automatically once per visit.
+  useEffect(() => {
+    if (autoRan.current || missing.length === 0) return;
+    autoRan.current = true;
+    void locateAll();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [missing.length]);
 
   const focus = (place: DatePlace) => {
     if (!located(place) || !map.current) return;
@@ -125,14 +133,14 @@ export default function MapPage() {
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <FilterChips label="Orte filtern" filters={FILTERS} value={filter} onChange={setFilter} items={items} />
-          {missing.length > 0 && (
+          {(missing.length > 0 || locating) && (
             <Button variant="secondary" size="sm" icon={locating ? undefined : LocateFixed} onClick={() => void locateAll()} disabled={!!locating}>
               {locating ? (
                 <>
                   <LoaderCircle className="size-4 animate-spin" aria-hidden /> Suche Orte … {locating.done}/{locating.total}
                 </>
               ) : (
-                `${missing.length} ${missing.length === 1 ? 'Ort' : 'Orte'} auf die Karte bringen`
+                `${missing.length} ${missing.length === 1 ? 'Ort' : 'Orte'} erneut suchen`
               )}
             </Button>
           )}
@@ -153,7 +161,7 @@ export default function MapPage() {
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium">{place.name}</span>
                     <span className="block truncate text-xs text-muted">
-                      {[place.city, !located(place) && (notFound.includes(place.id) ? 'nicht gefunden' : 'ohne Position')].filter(Boolean).join(' · ')}
+                      {[place.city, !located(place) && (notFound.includes(place.id) ? 'nicht gefunden – Adresse oder Maps-Link ergänzen' : locating ? 'wird gesucht …' : 'ohne Position')].filter(Boolean).join(' · ')}
                     </span>
                   </span>
                 </button>
@@ -162,7 +170,7 @@ export default function MapPage() {
           </ul>
         </div>
         <p className="text-xs text-muted">
-          Karte und Ortssuche: OpenStreetMap. Orte ohne Adresse oder Stadt lassen sich nicht automatisch finden – ergänzt sie beim Date.
+          Karte und Ortssuche: OpenStreetMap. Gesucht wird über den Google-Maps-Link, die Adresse, Name + Stadt und zuletzt die Stadt.
         </p>
       </div>
     </>

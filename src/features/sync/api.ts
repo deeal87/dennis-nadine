@@ -93,3 +93,10 @@ export async function getPhoto(apiKey: string, id: string): Promise<Uint8Array<A
 export async function putPhoto(apiKey: string, id: string, bytes: Uint8Array<ArrayBuffer>): Promise<void> {
   await call(`/api/photo?id=${id}`, apiKey, { method: 'PUT', body: bytes }, { contentType: 'application/octet-stream' });
 }
+
+/** Expands a short Google Maps share link on the server (browsers can't, CORS). */
+export async function expandMapsLink(apiKey: string, url: string): Promise<string | null> {
+  const response = await call(`/api/maps-link?url=${encodeURIComponent(url)}`, apiKey, {}, { pass: [404] });
+  if (response.status === 404) return null;
+  return ((await response.json()) as { url?: string }).url ?? null;
+}

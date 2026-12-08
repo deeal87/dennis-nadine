@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { isValidKey, type Redis } from './_lib.js';
 import { handleGet, handlePut } from './state.js';
 import { handleGetPhoto, handlePutPhoto, MAX_PHOTO_BYTES } from './photo.js';
+import { expandMapsLink } from './maps-link.js';
 
 /** In-memory stand-in for the few Redis commands the API uses. */
 function fakeRedis(): Redis & { store: Map<string, string> } {
@@ -111,5 +112,18 @@ describe('state API', () => {
     expect([...new Uint8Array(await (await handleGetPhoto(photoReq('GET'), redis)).arrayBuffer())]).toEqual([1, 2, 3]);
     expect((await handlePutPhoto(photoReq('PUT', new Uint8Array(1), 'nope'), redis)).status).toBe(400);
     expect((await handlePutPhoto(photoReq('PUT', new Uint8Array(MAX_PHOTO_BYTES + 1), 'b'.repeat(32)), redis)).status).toBe(413);
+  });
+
+  it('expands short Google Maps links but nothing else', async () => {
+    const hops: Record<string, string> = {
+      'https://maps.app.goo.gl/abc': 'https://www.google.com/maps/place/Seasons/@51.43,6.76,17z/data=!3d51.4321!4d6.7654',
+    };
+    const fake = (async (input: URL | string) => {
+      const next = hops[String(input)];
+      return new Response(null, next ? { status: 302, headers: { location: next } } : { status: 200 });
+    }) as typeof fetch;
+    expect(await expandMapsLink('https://maps.app.goo.gl/abc', fake)).toContain('!3d51.4321!4d6.7654');
+    expect(await expandMapsLink('https://evil.example/abc', fake)).toBeNull();
+    expect(await expandMapsLink('http://maps.app.goo.gl/abc', fake)).toBeNull();
   });
 });
