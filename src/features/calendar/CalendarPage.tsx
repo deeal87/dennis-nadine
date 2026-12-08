@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { CalendarPlus, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CalendarPlus, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Button, IconButton } from '@/components/ui/Button';
@@ -10,6 +10,7 @@ import { formatDate, todayIso } from '@/lib/date';
 import { useMomentsData } from '../moments/useMomentsData';
 import { EVENT_META, eventsInMonth, monthGrid, shiftMonth, type CalendarEvent } from './events';
 import { toIcs } from './ics';
+import { AddToCalendar } from './AddToCalendar';
 
 const WEEKDAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 const monthName = (month: string) => new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric' }).format(new Date(`${month}-15T12:00:00`));
@@ -26,6 +27,7 @@ export default function CalendarPage() {
   const data = useMomentsData();
   const [month, setMonth] = useState(today.slice(0, 7));
   const [selected, setSelected] = useState<string | null>(null);
+  const [adding, setAdding] = useState<string | null>(null);
   const events = useMemo(() => eventsInMonth(data, month), [data, month]);
   const byDay = useMemo(() => {
     const map = new Map<string, CalendarEvent[]>();
@@ -42,7 +44,17 @@ export default function CalendarPage() {
 
   return (
     <>
-      <PageHeader emoji="📅" kicker="カレンダー" title="Unser Kalender" subtitle="Dates, Jahrestage, Pläne und Erinnerungen auf einen Blick." />
+      <PageHeader
+        emoji="📅"
+        kicker="カレンダー"
+        title="Unser Kalender"
+        subtitle="Dates, Jahrestage, Pläne und Erinnerungen auf einen Blick."
+        actions={
+          <Button icon={Plus} onClick={() => setAdding(selected ?? today)}>
+            Termin
+          </Button>
+        }
+      />
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <section aria-label={monthName(month)} className="flex flex-col gap-4">
@@ -117,13 +129,25 @@ export default function CalendarPage() {
         </section>
 
         <section aria-labelledby="agenda-title" className="flex flex-col gap-3">
-          <h2 id="agenda-title" className="text-xl font-semibold">
-            {selected ? `${weekday(selected)}, ${formatDate(selected, true)}` : `Alles im ${monthName(month).split(' ')[0]}`}
-          </h2>
+          <div className="flex items-center justify-between gap-2">
+            <h2 id="agenda-title" className="text-xl font-semibold">
+              {selected ? `${weekday(selected)}, ${formatDate(selected, true)}` : `Alles im ${monthName(month).split(' ')[0]}`}
+            </h2>
+            {selected && (
+              <Button size="sm" variant="soft" icon={Plus} onClick={() => setAdding(selected)}>
+                Eintragen
+              </Button>
+            )}
+          </div>
           {agenda.length === 0 ? (
-            <p className="rounded-2xl border border-dashed border-line p-6 text-center text-sm text-muted">
+            <button
+              type="button"
+              onClick={() => setAdding(selected ?? (month === today.slice(0, 7) ? today : `${month}-01`))}
+              className="rounded-2xl border border-dashed border-line p-6 text-center text-sm text-muted transition hover:border-ink/30 hover:text-ink"
+            >
               {selected ? 'An diesem Tag ist nichts eingetragen.' : 'In diesem Monat ist noch nichts eingetragen.'}
-            </p>
+              <span className="mt-1 block font-medium text-ink">+ Etwas eintragen</span>
+            </button>
           ) : (
             <ul className="flex flex-col rounded-2xl border border-line px-4 py-1">
               {agenda.map((event) => (
@@ -149,6 +173,7 @@ export default function CalendarPage() {
           )}
         </section>
       </div>
+      {adding && <AddToCalendar day={adding} onClose={() => setAdding(null)} />}
     </>
   );
 }

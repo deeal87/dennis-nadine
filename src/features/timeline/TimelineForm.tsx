@@ -10,15 +10,17 @@ import { TIMELINE_CATEGORY_META } from './config';
 
 interface TimelineFormProps {
   event?: TimelineEvent;
+  /** Prefilled date for new entries (calendar). */
+  defaultDate?: string;
   onClose: () => void;
   onSave: (draft: Draft<TimelineEvent>, id?: string) => Promise<unknown>;
 }
 
 const CATEGORY_OPTIONS = TIMELINE_CATEGORIES.map((c) => ({ value: c, label: TIMELINE_CATEGORY_META[c].label, emoji: TIMELINE_CATEGORY_META[c].emoji }));
 
-export function TimelineForm({ event, onClose, onSave }: TimelineFormProps) {
+export function TimelineForm({ event, defaultDate, onClose, onSave }: TimelineFormProps) {
   const { draft, set, submitted, markSubmitted } = useDraft(() => ({
-    date: event?.date ?? todayIso(),
+    date: event?.date ?? defaultDate ?? todayIso(),
     title: event?.title ?? '',
     description: event?.description ?? '',
     imageUrl: event?.imageUrl ?? '',

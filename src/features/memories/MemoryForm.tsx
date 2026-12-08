@@ -12,6 +12,8 @@ import { GalleryField } from './GalleryField';
 
 interface MemoryFormProps {
   memory?: Memory;
+  /** Prefilled date for new entries (calendar). */
+  defaultDate?: string;
   /** Existing album names, offered as suggestions. */
   albums?: string[];
   onClose: () => void;
@@ -24,10 +26,10 @@ function platformError(value: string, platform: 'instagram' | 'tiktok', label: s
   return urlError(value) ?? (value.trim() && detectPlatform(value) !== platform ? `Das ist kein ${label}-Link.` : undefined);
 }
 
-export function MemoryForm({ memory, albums = [], onClose, onSave }: MemoryFormProps) {
+export function MemoryForm({ memory, albums = [], defaultDate, onClose, onSave }: MemoryFormProps) {
   const { draft, set, submitted, markSubmitted } = useDraft(() => ({
     title: memory?.title ?? '',
-    date: memory?.date ?? '',
+    date: memory?.date ?? defaultDate ?? '',
     description: memory?.description ?? '',
     category: memory?.category ?? ('date' as MemoryCategory),
     instagramUrl: memory?.instagramUrl ?? '',

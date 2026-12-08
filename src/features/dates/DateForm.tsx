@@ -1,3 +1,4 @@
+import { todayIso } from '@/lib/date';
 import { DATE_CATEGORIES, DATE_TAGS, type DateCategory, type DatePlace, type DateStatus, type DateTag, type Ratings } from '@/types/models';
 import type { Draft } from '@/data/repositories';
 import { FormModal } from '@/components/ui/FormModal';
@@ -11,6 +12,8 @@ import { DATE_CATEGORY_META, DATE_TAG_META, PRICE_LABELS } from './config';
 
 interface DateFormProps {
   place?: DatePlace;
+  /** Prefilled date for new entries (calendar). */
+  defaultDate?: string;
   onClose: () => void;
   onSave: (draft: Draft<DatePlace>, id?: string) => Promise<unknown>;
 }
@@ -26,17 +29,17 @@ const PRICE_OPTIONS = [
   ...[1, 2, 3, 4].map((p) => ({ value: String(p), label: `${PRICE_LABELS[p]} ${['günstig', 'mittel', 'gehoben', 'besonders'][p - 1]}` })),
 ];
 
-export function DateForm({ place, onClose, onSave }: DateFormProps) {
+export function DateForm({ place, defaultDate, onClose, onSave }: DateFormProps) {
   const { draft, set, setDraft, submitted, markSubmitted } = useDraft(() => ({
     name: place?.name ?? '',
     category: place?.category ?? ('restaurant' as DateCategory),
-    status: place?.status ?? ('todo' as DateStatus),
+    status: place?.status ?? ((defaultDate && defaultDate < todayIso() ? 'done' : 'todo') as DateStatus),
     tags: place?.tags ?? ([] as DateTag[]),
     description: place?.description ?? '',
     address: place?.address ?? '',
     city: place?.city ?? '',
     mapsUrl: place?.mapsUrl ?? '',
-    date: place?.date ?? '',
+    date: place?.date ?? defaultDate ?? '',
     priceRange: place?.priceRange ? String(place.priceRange) : '',
     notes: place?.notes ?? '',
     photoUrl: place?.photoUrl ?? '',

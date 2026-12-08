@@ -8,6 +8,8 @@ import { BUCKET_CATEGORY_META, PRIORITY_META } from './config';
 
 interface BucketFormProps {
   item?: BucketItem;
+  /** Prefilled date for new entries (calendar). */
+  defaultDate?: string;
   onClose: () => void;
   onSave: (draft: Draft<BucketItem>, id?: string) => Promise<unknown>;
 }
@@ -15,14 +17,14 @@ interface BucketFormProps {
 const CATEGORY_OPTIONS = BUCKET_CATEGORIES.map((c) => ({ value: c, label: BUCKET_CATEGORY_META[c].label, emoji: BUCKET_CATEGORY_META[c].emoji }));
 const PRIORITY_OPTIONS = PRIORITIES.map((p) => ({ value: p, label: PRIORITY_META[p].label }));
 
-export function BucketForm({ item, onClose, onSave }: BucketFormProps) {
+export function BucketForm({ item, defaultDate, onClose, onSave }: BucketFormProps) {
   const { draft, set, submitted, markSubmitted } = useDraft(() => ({
     title: item?.title ?? '',
     description: item?.description ?? '',
     category: item?.category ?? ('reisen' as BucketCategory),
     priority: item?.priority ?? ('medium' as Priority),
     done: item?.done ?? false,
-    date: item?.date ?? '',
+    date: item?.date ?? defaultDate ?? '',
   }));
   const errors = { title: requiredError(draft.title, 'Der Titel') };
 
