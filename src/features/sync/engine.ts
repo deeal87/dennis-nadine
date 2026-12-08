@@ -16,6 +16,7 @@ import { canonical, changesToApply, emptyPayload, hasOwnData, mergePayloads, typ
 import { getSyncStatus, phaseForError, setSyncStatus } from './status';
 import { uploadPendingPhotos } from '../photos/photos';
 import { migrateInlinePhotos } from '../photos/migrate';
+import { importShelfFunkos } from '../collection/shelfImport';
 
 const PUSH_DELAY_MS = 1500;
 const POLL_MS = 45_000;
@@ -58,6 +59,8 @@ export async function applyLocally(local: SyncPayload, merged: SyncPayload): Pro
 /** Photo housekeeping once the server is reachable (never blocks the sync). */
 function afterSync(): void {
   if (typeof document === 'undefined') return;
+  // After the first successful sync this device knows the shared state, so one-time imports can't duplicate.
+  void importShelfFunkos().catch(() => undefined);
   void uploadPendingPhotos().then(() => migrateInlinePhotos()).catch(() => undefined);
 }
 
